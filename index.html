@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPasada: every tricycle terminal on one screen</title>
+  <meta name="description" content="iPasada runs fair first in, first out tricycle queues for TODAs, shows passengers the fare before they ride, and sends every SOS to a command center. Built for Philippine towns.">
+  <meta name="theme-color" content="#FFFCF7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="iPasada: every tricycle terminal on one screen">
+  <meta property="og:description" content="Fair queues for drivers, a known fare for passengers, and a town that sees every ride.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iPasada: every tricycle terminal on one screen">
+  <meta name="twitter:description" content="Fair queues for drivers, a known fare for passengers, and a town that sees every ride.">
+  <meta name="twitter:image" content="assets/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Do drivers and passengers need a smartphone?", "acceptedAnswer": {"@type": "Answer", "text": "Drivers use the iPasada rider app on their phone. Passengers can use the app, or book through the TODA's hotline or a walk in desk, and they get SMS updates with the driver's name and boarding PIN."}},
+      {"@type": "Question", "name": "How is the queue kept fair?", "acceptedAnswer": {"@type": "Answer", "text": "A driver can only join a terminal's queue when the phone is within the terminal's check in radius, 50 m by default. Rides go to the first driver in line. Declining or not answering moves the driver to the back."}},
+      {"@type": "Question", "name": "Who sets the fares?", "acceptedAnswer": {"@type": "Answer", "text": "The TODA sets its fares in the portal. When the town has a fare ordinance, it is entered as a ceiling, and fare changes go through an approval step before passengers see them."}},
+      {"@type": "Question", "name": "What happens when a passenger sends an SOS?", "acceptedAnswer": {"@type": "Answer", "text": "The alert appears on the command center's live map with a chime, with the passenger, the driver and the ride. Staff mark it responding, resolve it, or close it as a false alarm, and every step is kept in the audit trail."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="iPasada home">
+        <span class="brand-tile" aria-hidden="true">iP</span>
+        <span class="title-3">iPasada</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="title-4" href="#features">Features</a></li>
+        <li><a class="title-4" href="#how">How it works</a></li>
+        <li><a class="title-4" href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="#contact">Bring iPasada to your town</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a class="heading-5" href="#features">Features</a></li>
+      <li><a class="heading-5" href="#how">How it works</a></li>
+      <li><a class="heading-5" href="#faq">FAQ</a></li>
+      <li><a class="btn btn-primary btn-md" href="#contact">Bring iPasada to your town</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow caption-3">For TODAs and town halls</p>
+          <h1 class="heading-1 hero-title">Every tricycle terminal,<br class="br-wide"> on one screen</h1>
+          <p class="body-3 hero-sub">iPasada gives your TODA a fair first in, first out queue, shows passengers the fare before they ride, and sends every SOS to a command center that answers.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-md" href="#contact">Bring iPasada to your town <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="link-quiet body-5" href="#how">See how it works</a>
+          </div>
+          <dl class="proof-row">
+            <div><dt class="heading-5">50 m</dt><dd class="caption-2">terminal check before a driver can join the line</dd></div>
+            <div><dt class="heading-5">4 digit</dt><dd class="caption-2">boarding PIN, so the right passenger rides</dd></div>
+            <div><dt class="heading-5">10%</dt><dd class="caption-2">commission, shown to the driver on each trip</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="browser">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em class="caption-5">iPasada portal</em></div>
+            <img src="assets/screens/b-cmd.webp" width="1440" height="810" alt="The iPasada command center: a live terminal queue with three drivers waiting, a geofence map of San Pablo, and one open SOS alert.">
+          </figure>
+          <figure class="phone phone-hero">
+            <img src="assets/screens/p-pickup.webp" width="420" height="908" alt="Passenger app showing the driver at the pickup, a four digit boarding PIN, and a slide to send SOS button.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem to solution -->
+    <section class="section reveal" aria-labelledby="problem-title">
+      <div class="container">
+        <h2 class="heading-3 section-title" id="problem-title">The terminal runs on a paper list.<br>iPasada runs it for you.</h2>
+        <div class="compare">
+          <article class="card compare-card">
+            <h3 class="title-2"><i class="ph ph-notebook" aria-hidden="true"></i> Today</h3>
+            <ul class="compare-list body-6">
+              <li>Drivers argue over who was next, and the list depends on who is holding it.</li>
+              <li>Passengers find out the fare when they get off.</li>
+              <li>When something goes wrong on a ride, there is no one to call and no record of who drove.</li>
+              <li>The town hall learns about expired franchises after the fact.</li>
+            </ul>
+          </article>
+          <article class="card compare-card compare-card-accent">
+            <h3 class="title-2"><i class="ph ph-check-circle" aria-hidden="true"></i> With iPasada</h3>
+            <ul class="compare-list body-6">
+              <li>The queue is first in, first out, and a driver joins only when the phone is at the terminal.</li>
+              <li>The fare is shown before booking: base fare, distance and rush hour.</li>
+              <li>Every ride has a driver, a body number, a boarding PIN and an SOS slider.</li>
+              <li>The LGU sees every TODA, every ride, and papers that are about to expire.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tagline reveal -->
+    <section class="tagline-section" aria-label="What iPasada is for">
+      <div class="container">
+        <p class="heading-2 tagline" data-tagline>Fair turns for drivers.<br>A known fare for passengers.<br>A town that sees every ride.</p>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <p class="eyebrow caption-3 reveal">One network, three apps</p>
+        <h2 class="heading-3 section-title reveal" id="features-title">Built for the people<br>who keep tricycles moving</h2>
+
+        <div class="feature reveal">
+          <div class="feature-copy">
+            <p class="feature-tag caption-3"><i class="ph ph-steering-wheel" aria-hidden="true"></i> Rider app</p>
+            <h3 class="heading-4">A fair place in line, every shift</h3>
+            <p class="body-3">Drivers see their spot and the wait. A ride goes to the first in line with the fare, pickup and drop off already on screen, plus any note from the passenger.</p>
+            <ul class="ticks body-6">
+              <li><i class="ph ph-map-pin" aria-hidden="true"></i> Joins the queue only within the terminal's check in radius</li>
+              <li><i class="ph ph-camera" aria-hidden="true"></i> A selfie check before the shift, matched to the license photo</li>
+              <li><i class="ph ph-wallet" aria-hidden="true"></i> Wallet, trip history and earnings by day and week</li>
+            </ul>
+          </div>
+          <div class="feature-visual phones-pair">
+            <figure class="phone"><img src="assets/screens/d-line.webp" width="420" height="908" loading="lazy" alt="Rider app terminal queue showing the driver in place number 2, about 6 minutes to wait, with the location check passed at 2 m."></figure>
+            <figure class="phone phone-offset"><img src="assets/screens/d-new.webp" width="420" height="908" loading="lazy" alt="Rider app new ride offer for 15 pesos with pickup, drop off and a note that the passenger has bags."></figure>
+          </div>
+        </div>
+
+        <div class="feature feature-flip reveal">
+          <div class="feature-copy">
+            <p class="feature-tag caption-3"><i class="ph ph-user" aria-hidden="true"></i> Passenger app</p>
+            <h3 class="heading-4">The fare before the ride, not after</h3>
+            <p class="body-3">Passengers pick a drop off, see the full fare, and pay with cash, GCash or Maya. They can tell the driver about bags, a wheelchair, or a senior who needs help getting on.</p>
+            <ul class="ticks body-6">
+              <li><i class="ph ph-calendar-blank" aria-hidden="true"></i> Book up to 7 days ahead, or repeat a regular ride</li>
+              <li><i class="ph ph-package" aria-hidden="true"></i> Pabili and padala on the same queue, with photo proof</li>
+              <li><i class="ph ph-translate" aria-hidden="true"></i> English and Filipino, with larger text and a simple mode</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <figure class="phone phone-single"><img src="assets/screens/p-fare.webp" width="420" height="908" loading="lazy" alt="Passenger app booking screen with a total fare of 18 pesos, ride help options, and payment by cash, GCash or Maya."></figure>
+          </div>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-copy">
+            <p class="feature-tag caption-3"><i class="ph ph-shield-check" aria-hidden="true"></i> Safety</p>
+            <h3 class="heading-4">Every SOS reaches someone who answers</h3>
+            <p class="body-3">A passenger slides to send SOS. The alert chimes on the command center's live map with the ride, the driver and the location, and staff mark it responding or resolved.</p>
+            <ul class="ticks body-6">
+              <li><i class="ph ph-password" aria-hidden="true"></i> A 4 digit boarding PIN matches the passenger to the tricycle</li>
+              <li><i class="ph ph-share-network" aria-hidden="true"></i> Share a live trip link with family, no login needed</li>
+              <li><i class="ph ph-chat-circle-dots" aria-hidden="true"></i> Trip chat without sharing phone numbers</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <figure class="browser browser-sm">
+              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em class="caption-5">iPasada portal</em></div>
+              <img src="assets/screens/b-sos.webp" width="1440" height="810" loading="lazy" alt="SOS command center with a live alert map of San Pablo and one triggered alert with locate, mark responding and resolve buttons.">
+            </figure>
+          </div>
+        </div>
+
+        <div class="grid-6 reveal">
+          <article class="card mini">
+            <i class="ph ph-buildings" aria-hidden="true"></i>
+            <h3 class="title-3">A view for the town hall</h3>
+            <p class="body-6">A read only LGU dashboard with every TODA, a franchise registry with expiring papers, and a monthly report.</p>
+          </article>
+          <article class="card mini">
+            <i class="ph ph-scales" aria-hidden="true"></i>
+            <h3 class="title-3">Fares within the ordinance</h3>
+            <p class="body-6">The town's fare ordinance is the ceiling. Fare changes need approval before passengers see them.</p>
+          </article>
+          <article class="card mini">
+            <i class="ph ph-phone-call" aria-hidden="true"></i>
+            <h3 class="title-3">Booking without a smartphone</h3>
+            <p class="body-6">Walk ins and hotline calls are booked from the portal. The passenger gets the driver and PIN by SMS.</p>
+          </article>
+          <article class="card mini">
+            <i class="ph ph-identification-card" aria-hidden="true"></i>
+            <h3 class="title-3">Driver vetting and renewals</h3>
+            <p class="body-6">Documents, approvals and renewal reminders, plus a discipline record of warnings and suspensions.</p>
+          </article>
+          <article class="card mini">
+            <i class="ph ph-gift" aria-hidden="true"></i>
+            <h3 class="title-3">Rewards that pay drivers in full</h3>
+            <p class="body-6">Points, promo codes and invites for passengers. iPasada pays every discount to the driver's wallet.</p>
+          </article>
+          <article class="card mini">
+            <i class="ph ph-lock-key" aria-hidden="true"></i>
+            <h3 class="title-3">Privacy under RA 10173</h3>
+            <p class="body-6">Data requests, a breach record and retention rules are built into the portal, with a full audit trail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow caption-3 reveal">How it works</p>
+        <h2 class="heading-3 section-title reveal" id="how-title">From a paper list to a live queue<br>in three steps</h2>
+        <ol class="steps reveal">
+          <li class="card step">
+            <span class="step-num caption-3">01</span>
+            <h3 class="title-2">Map your terminals</h3>
+            <p class="body-6">Draw each terminal and its check in radius on the map, set your fares, and print destination QR posters for the terminal.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num caption-3">02</span>
+            <h3 class="title-2">Vet your drivers</h3>
+            <p class="body-6">Drivers sign up in the rider app with their documents. The TODA president endorses them and the admin gives final approval.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num caption-3">03</span>
+            <h3 class="title-2">Open the queue</h3>
+            <p class="body-6">Drivers line up at the terminal, passengers book, and the command center watches every ride and every SOS live.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <p class="eyebrow caption-3 reveal">Questions</p>
+        <h2 class="heading-3 section-title reveal" id="faq-title">What TODAs and towns ask us</h2>
+        <div class="faq reveal">
+          <details>
+            <summary class="title-2">Do drivers and passengers need a smartphone?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">Drivers use the iPasada rider app on their phone. Passengers can use the app, or book through the TODA's hotline or a walk in desk, and they get SMS updates with the driver's name and boarding PIN.</p>
+          </details>
+          <details>
+            <summary class="title-2">How is the queue kept fair?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">A driver can only join a terminal's queue when the phone is within the terminal's check in radius, 50 m by default. Rides go to the first driver in line. Declining or not answering moves the driver to the back.</p>
+          </details>
+          <details>
+            <summary class="title-2">Who sets the fares?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">The TODA sets its fares in the portal. When the town has a fare ordinance, it is entered as a ceiling, and fare changes go through an approval step before passengers see them.</p>
+          </details>
+          <details>
+            <summary class="title-2">What happens when a passenger sends an SOS?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">The alert appears on the command center's live map with a chime, with the passenger, the driver and the ride. Staff mark it responding, resolve it, or close it as a false alarm, and every step is kept in the audit trail.</p>
+          </details>
+          <details>
+            <summary class="title-2">How does iPasada earn money?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">iPasada takes a commission on each completed trip from the driver's wallet, and the driver sees it on every trip. Each town can have its own rate. Ask us for the rate in your town.</p>
+          </details>
+          <details>
+            <summary class="title-2">How do drivers top up their wallet?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">They hand cash to the TODA, and the TODA president credits it in the portal. A wallet below zero is locked from the queue until it is topped up, so commissions never pile up.</p>
+          </details>
+          <details>
+            <summary class="title-2">Can the town hall see what is happening?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">Yes. The LGU gets a read only town view: every TODA, rides and alerts, a franchise registry with expiring papers, road restrictions, and a monthly report you can print or save as PDF.</p>
+          </details>
+          <details>
+            <summary class="title-2">Is passenger data protected?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">iPasada follows the Data Privacy Act of 2012 (RA 10173). Phone numbers stay private in trip chat, passengers can request their data, and staff actions are recorded in an audit trail.</p>
+          </details>
+          <details>
+            <summary class="title-2">Which languages are supported?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3">English and Filipino in both apps. Cebuano and Ilocano are in draft and will be checked by native speakers before launch.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA and contact -->
+    <section class="section section-dark" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow caption-3">Bring iPasada to your town</p>
+          <h2 class="heading-3" id="contact-title">See your terminals on one screen</h2>
+          <p class="body-3">Tell us about your TODA or town. We will walk you through the portal and both apps with your own terminals on the map.</p>
+          <ul class="ticks body-6">
+            <li><i class="ph ph-check" aria-hidden="true"></i> A walkthrough first, with no commitment</li>
+            <li><i class="ph ph-check" aria-hidden="true"></i> We reply by text or email, whichever you leave</li>
+          </ul>
+        </div>
+
+        <form class="card form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label class="title-4" for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="field-error caption-2" id="f-name-err" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label class="title-4" for="f-role">You are a</label>
+            <select id="f-role" name="role" required>
+              <option value="">Choose one</option>
+              <option>TODA president or officer</option>
+              <option>LGU or town hall staff</option>
+              <option>Driver</option>
+              <option>Other</option>
+            </select>
+            <p class="field-error caption-2" id="f-role-err" hidden>Choose who you are.</p>
+          </div>
+          <div class="field">
+            <label class="title-4" for="f-town">Town or city</label>
+            <input id="f-town" name="town" type="text" autocomplete="address-level2" placeholder="San Pablo City, Laguna" required>
+            <p class="field-error caption-2" id="f-town-err" hidden>Enter your town or city.</p>
+          </div>
+          <div class="field">
+            <label class="title-4" for="f-contact">Mobile number or email</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="09171234567 or name@email.com" required>
+            <p class="field-error caption-2" id="f-contact-err" hidden>Enter a mobile number like 09171234567 or an email like name@email.com.</p>
+          </div>
+          <div class="field">
+            <label class="title-4" for="f-msg">Anything we should know <span class="caption-5 muted">(optional)</span></label>
+            <textarea id="f-msg" name="message" rows="3" placeholder="Number of terminals, drivers, or questions"></textarea>
+          </div>
+          <button class="btn btn-primary btn-md btn-block" type="submit">Bring iPasada to your town</button>
+          <p class="form-status caption-2" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-tile" aria-hidden="true">iP</span>
+        <span class="title-3">iPasada</span>
+      </a>
+      <p class="caption-5 muted">Tricycle queues, rides and safety for Philippine towns. © 2026 iPasada.</p>
+      <ul class="footer-links">
+        <li><a class="caption-1" href="privacy.html">Privacy</a></li>
+        <li><a class="caption-1" href="terms.html">Terms</a></li>
+        <li><a class="caption-1" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
