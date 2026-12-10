@@ -29,6 +29,13 @@ Then open http://localhost:5180.
 Give the element a `data-i18n="some.key"` and add `'some.key'` to `fil` in `i18n.js`. For an
 attribute such as `alt` or `placeholder`, use `data-i18n-attr="alt:some.key"`.
 
+## App downloads
+
+The "Get the app" section links to `downloads/ipasada-passenger.apk` and
+`downloads/ipasada-driver.apk`. Put the built APK files there with those exact names.
+The page checks for each file when it loads: if it is there, the button works and shows the
+file size; if not, the button is greyed out and says "Coming soon".
+
 ## Before going live
 
 Fill in these placeholders:

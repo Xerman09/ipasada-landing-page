@@ -276,5 +276,42 @@ document.querySelectorAll('[data-lang-toggle]').forEach((b) =>
   });
 })();
 
+/* ---------- App downloads ---------- */
+(() => {
+  const links = document.querySelectorAll('[data-apk]');
+  if (!links.length) return;
+  const state = {}; // name -> { ok, size }
+  const render = () => {
+    links.forEach((a) => {
+      const name = a.dataset.apk;
+      const meta = document.querySelector(`[data-apk-meta="${name}"]`);
+      const st = state[name];
+      if (!meta || !st) return;
+      if (st.ok) meta.textContent = st.size ? t('dl.size', { size: st.size }) : t('dl.apk');
+      else meta.textContent = t('dl.soon');
+    });
+  };
+  links.forEach((a) => {
+    const name = a.dataset.apk;
+    const href = a.getAttribute('href');
+    fetch(href, { method: 'HEAD', cache: 'no-store' })
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || ct.includes('text/html')) throw new Error('missing');
+        const bytes = Number(res.headers.get('content-length')) || 0;
+        state[name] = { ok: true, size: bytes ? (bytes / 1048576).toFixed(1) : '' };
+      })
+      .catch(() => {
+        state[name] = { ok: false };
+        a.classList.add('is-disabled');
+        a.setAttribute('aria-disabled', 'true');
+        a.removeAttribute('href');
+        a.removeAttribute('download');
+      })
+      .finally(render);
+  });
+  onLangChange.push(render);
+})();
+
 /* ---------- Start ---------- */
 if (lang() === 'fil') applyLang('fil', false); else updateThemeLabel();

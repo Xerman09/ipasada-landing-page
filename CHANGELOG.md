@@ -2,6 +2,10 @@
 
 ## 2026-12-10
 
+- Added a "Get the app" section with download buttons for the passenger and driver Android
+  apps, short install steps, and a nav link. Each button shows the file size once the APK is in
+  `downloads/`, and shows "Coming soon" instead of a broken link until then. English and Filipino.
+
 - Landing page, second pass: short looping clips from the real apps and portal replace most
   still screenshots (they play only while on screen, and not at all for visitors who turn off
   motion); a "who it's for" row for TODAs, towns, drivers and passengers; a section for

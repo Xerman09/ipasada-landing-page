@@ -147,6 +147,7 @@ p, li, dd { text-wrap: pretty; }
 .btn-primary:active { transform: scale(0.98); }
 .btn-primary[disabled] { opacity: 0.6; cursor: progress; transform: none; }
 .btn-block { width: 100%; }
+.btn.is-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; transform: none; }
 .btn i { font-size: 16px; transition: transform 300ms var(--ease); }
 .btn:hover i { transform: translateX(2px); }
 
@@ -477,6 +478,19 @@ p, li, dd { text-wrap: pretty; }
 .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ---------- Download the apps ---------- */
+.downloads { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: stretch; }
+.app-card { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.app-card .btn { margin-top: 12px; }
+.app-icon {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 4px;
+  border-radius: 12px; background: var(--amber); color: var(--on-amber); font-size: 24px;
+}
+.install-card { padding: 32px; background: var(--alt); }
+.install-card h3 { margin-bottom: 16px; }
+.install-steps { list-style: decimal; padding-left: 24px; margin: 0 0 16px; display: grid; gap: 8px; color: var(--muted); }
+.install-steps li { text-wrap: pretty; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .nav-links a { padding: 8px; }
@@ -487,7 +501,8 @@ p, li, dd { text-wrap: pretty; }
   .feature-flip .feature-copy { order: 0; }
   .hero-visual { padding-left: 64px; }
   .grid-6, .audience { grid-template-columns: repeat(2, 1fr); }
-  .riders { grid-template-columns: 1fr 1fr; }
+  .riders, .downloads { grid-template-columns: 1fr 1fr; }
+  .install-card { grid-column: 1 / -1; }
   .waitlist { grid-column: 1 / -1; }
 }
 
@@ -511,8 +526,8 @@ p, li, dd { text-wrap: pretty; }
   .proof-row { grid-template-columns: 1fr; gap: 16px; }
   .proof-row > div { display: flex; align-items: baseline; gap: 12px; }
   .proof-row dt { min-width: 80px; }
-  .compare, .steps, .grid-6, .audience, .riders { grid-template-columns: 1fr; }
-  .compare-card, .step, .form, .rider-card { padding: 24px; }
+  .compare, .steps, .grid-6, .audience, .riders, .downloads { grid-template-columns: 1fr; }
+  .compare-card, .step, .form, .rider-card, .app-card, .install-card { padding: 24px; }
   .phones-pair .phone { width: 160px; }
   .phone-offset { margin-top: 32px; }
   .phone-single { width: 220px; }
