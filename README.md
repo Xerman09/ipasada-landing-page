@@ -30,7 +30,7 @@ Fill in these placeholders:
 - `{{dpo_email}}` in `privacy.html`.
 - Optional: set `FORM_ENDPOINT` in `main.js` to a form service that accepts a JSON POST.
   Without it, the form opens the visitor's email app with the message filled in.
-- `404.html` links to `/`. If the site is served from a sub path (for example GitHub Pages at
-  `/ipasada-landing-page/`), change those links.
+- `404.html` uses absolute links under `/ipasada-landing-page/`, the GitHub Pages path
+  (https://xerman09.github.io/ipasada-landing-page/). Change them if the site moves to its own domain.
 - Replace the privacy and terms pages with the published versions from the portal's
   Terms/Privacy editor.
