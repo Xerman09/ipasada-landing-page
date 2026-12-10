@@ -2,6 +2,13 @@
 
 ## 2026-12-10
 
+- Landing page, second pass: short looping clips from the real apps and portal replace most
+  still screenshots (they play only while on screen, and not at all for visitors who turn off
+  motion); a "who it's for" row for TODAs, towns, drivers and passengers; a section for
+  passengers and drivers with a "tell me when it opens in my town" signup; dark mode that follows
+  the phone or computer setting, with a switch; a "Bring iPasada to your town" bar that stays at
+  the bottom on phones; and an English/Filipino switch for the whole page. The Filipino text is a
+  first draft for a native speaker to check.
 - The 404 page now links to `/ipasada-landing-page/`, so its styles, logo and links work when the
   site is served from GitHub Pages.
 - First version of the iPasada landing page. It speaks to TODAs and town halls, shows the real

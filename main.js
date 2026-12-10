@@ -1,12 +1,71 @@
-/* iPasada landing page behaviour: menu, scroll reveals, tagline reveal, contact form. */
+/* iPasada landing page behaviour: theme, language, menu, reveals, videos, tagline, forms. */
 
-// Where the contact form goes. Set FORM_ENDPOINT to a form service URL (for example a Formspree
-// form) that accepts a JSON POST. Until then the form opens an email to CONTACT_EMAIL.
+// Where the forms go. Set FORM_ENDPOINT to a form service URL (for example a Formspree form)
+// that accepts a JSON POST. Until then the forms open an email to CONTACT_EMAIL.
 const FORM_ENDPOINT = '';
 const CONTACT_EMAIL = '{{contact_email}}';
 
-document.documentElement.classList.add('js');
+const root = document.documentElement;
+root.classList.add('js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const I18N = window.IPASADA_I18N || { fil: {}, ui: { en: {}, fil: {} } };
+
+/* ---------- Language ---------- */
+const lang = () => (root.getAttribute('lang') === 'fil' ? 'fil' : 'en');
+const t = (key, vars = {}) => {
+  const s = I18N.ui[lang()][key] ?? I18N.ui.en[key] ?? key;
+  return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+};
+
+const english = new Map(); // element -> original English innerHTML
+const englishAttr = new Map(); // element -> { attr: original }
+document.querySelectorAll('[data-i18n]').forEach((el) => english.set(el, el.innerHTML));
+document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+  const saved = {};
+  el.dataset.i18nAttr.split(';').forEach((pair) => { const [attr] = pair.split(':'); saved[attr] = el.getAttribute(attr); });
+  englishAttr.set(el, saved);
+});
+
+const onLangChange = [];
+function applyLang(next, save) {
+  root.setAttribute('lang', next);
+  english.forEach((en, el) => {
+    const fil = I18N.fil[el.dataset.i18n];
+    el.innerHTML = next === 'fil' && fil ? fil : en;
+  });
+  englishAttr.forEach((saved, el) => {
+    el.dataset.i18nAttr.split(';').forEach((pair) => {
+      const [attr, key] = pair.split(':');
+      const fil = I18N.fil[key];
+      el.setAttribute(attr, next === 'fil' && fil ? fil : saved[attr]);
+    });
+  });
+  document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+    b.textContent = next === 'fil' ? 'EN' : 'FIL';
+    b.setAttribute('aria-label', next === 'fil' ? 'Read in English' : 'Basahin sa Filipino');
+  });
+  updateThemeLabel();
+  onLangChange.forEach((fn) => fn());
+  if (save) { try { localStorage.setItem('ipasada-lang', next); } catch (e) {} }
+}
+
+/* ---------- Theme ---------- */
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+function updateThemeLabel() {
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+    b.setAttribute('aria-label', t(isDark() ? 'theme.toLight' : 'theme.toDark')));
+}
+document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('ipasada-theme', next); } catch (e) {}
+  updateThemeLabel();
+}));
+systemDark.addEventListener('change', updateThemeLabel);
+
+document.querySelectorAll('[data-lang-toggle]').forEach((b) =>
+  b.addEventListener('click', () => applyLang(lang() === 'fil' ? 'en' : 'fil', true)));
 
 /* ---------- Mobile menu ---------- */
 (() => {
@@ -16,7 +75,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) {
       menu.hidden = false;
@@ -32,14 +91,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
   });
-  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 })();
 
 /* ---------- Current section in the nav ---------- */
 (() => {
   const links = [...document.querySelectorAll('.nav-links a')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if (!sections.length) return;
+  const sections = [...document.querySelectorAll('main > section[id]')];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -64,22 +122,37 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   items.forEach((el) => io.observe(el));
 })();
 
+/* ---------- Clips: play only while on screen; never autoplay with reduced motion ---------- */
+(() => {
+  const clips = document.querySelectorAll('video.clip');
+  if (reduceMotion) { clips.forEach((v) => { v.controls = true; }); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const v = entry.target;
+      if (entry.isIntersecting) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 });
+  clips.forEach((v) => io.observe(v));
+})();
+
 /* ---------- Tagline: words light up one at a time as the section scrolls ---------- */
 (() => {
   const el = document.querySelector('[data-tagline]');
   if (!el) return;
+  let words = [];
 
-  // Wrap every word in a span, keeping the <br> line breaks.
-  const parts = el.innerHTML.split(/(<br\s*\/?>)/i);
-  el.innerHTML = parts.map((part) =>
-    /^<br/i.test(part) ? part : part.split(/(\s+)/).map((w) => (w.trim() ? `<span class="word">${w}</span>` : w)).join('')
-  ).join('');
-  const words = [...el.querySelectorAll('.word')];
-
-  if (reduceMotion) { words.forEach((w) => w.classList.add('is-on')); return; }
+  const wrap = () => {
+    const parts = el.innerHTML.split(/(<br\s*\/?>)/i);
+    el.innerHTML = parts.map((part) =>
+      /^<br/i.test(part) ? part : part.split(/(\s+)/).map((w) => (w.trim() ? `<span class="word">${w}</span>` : w)).join('')
+    ).join('');
+    words = [...el.querySelectorAll('.word')];
+    if (reduceMotion) words.forEach((w) => w.classList.add('is-on')); else update();
+  };
 
   let ticking = false;
-  const update = () => {
+  function update() {
     ticking = false;
     const rect = el.getBoundingClientRect();
     const vh = window.innerHeight;
@@ -89,92 +162,119 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const progress = (start - rect.top) / (start - end + rect.height);
     const lit = Math.round(Math.min(1, Math.max(0, progress)) * words.length);
     words.forEach((w, i) => w.classList.toggle('is-on', i < lit));
-  };
+  }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) { window.addEventListener('scroll', onScroll, { passive: true }); update(); }
-      else window.removeEventListener('scroll', onScroll);
-    });
-  });
-  io.observe(el);
+  if (!reduceMotion) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { window.addEventListener('scroll', onScroll, { passive: true }); update(); }
+        else window.removeEventListener('scroll', onScroll);
+      });
+    }).observe(el);
+  }
+  onLangChange.push(wrap);
+  wrap();
 })();
 
-/* ---------- Contact form ---------- */
+/* ---------- Sticky phone CTA: shown after the hero, hidden at the contact form ---------- */
 (() => {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-  const status = form.querySelector('.form-status');
-  const button = form.querySelector('button[type="submit"]');
+  const bar = document.querySelector('.sticky-cta');
+  const heroActions = document.querySelector('.hero-actions');
+  const contact = document.getElementById('contact');
+  if (!bar || !heroActions || !contact) return;
+  let pastHero = false;
+  let atContact = false;
+  const render = () => {
+    const show = pastHero && !atContact;
+    bar.classList.toggle('is-shown', show);
+    bar.setAttribute('aria-hidden', String(!show));
+    bar.querySelector('a').tabIndex = show ? 0 : -1;
+  };
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; render(); }).observe(heroActions);
+  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; render(); }).observe(contact);
+})();
 
+/* ---------- Forms (contact and waitlist) ---------- */
+(() => {
   const phoneRe = /^(\+?63|0)9\d{9}$/;
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
   const rules = {
-    name: (v) => v.trim().length > 1,
-    role: (v) => v !== '',
-    town: (v) => v.trim().length > 1,
-    contact: (v) => { const s = v.replace(/[\s-]/g, ''); return phoneRe.test(s) || emailRe.test(v.trim()); },
-  };
-  const ids = { name: 'f-name', role: 'f-role', town: 'f-town', contact: 'f-contact' };
-
-  const check = (key) => {
-    const input = document.getElementById(ids[key]);
-    const ok = rules[key](input.value);
-    const err = document.getElementById(ids[key] + '-err');
-    input.setAttribute('aria-invalid', String(!ok));
-    if (ok) input.removeAttribute('aria-describedby'); else input.setAttribute('aria-describedby', err.id);
-    err.hidden = ok;
-    return ok;
+    text: (v) => v.trim().length > 1,
+    select: (v) => v !== '',
+    contact: (v) => phoneRe.test(v.replace(/[\s-]/g, '')) || emailRe.test(v.trim()),
   };
 
-  Object.keys(ids).forEach((key) => {
-    const input = document.getElementById(ids[key]);
-    input.addEventListener('blur', () => { if (input.value) check(key); });
-    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') check(key); });
-  });
+  document.querySelectorAll('form[data-form]').forEach((form) => {
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const inputs = [...form.querySelectorAll('[data-rule]')];
 
-  const setStatus = (text, kind) => {
-    status.textContent = text;
-    status.className = 'form-status caption-2' + (kind ? ' is-' + kind : '');
-  };
+    const check = (input) => {
+      const ok = rules[input.dataset.rule](input.value);
+      const err = input.parentElement.querySelector('.field-error');
+      if (!err.id) err.id = input.id + '-err';
+      input.setAttribute('aria-invalid', String(!ok));
+      if (ok) input.removeAttribute('aria-describedby'); else input.setAttribute('aria-describedby', err.id);
+      err.hidden = ok;
+      return ok;
+    };
+    inputs.forEach((input) => {
+      input.addEventListener('blur', () => { if (input.value) check(input); });
+      input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') check(input); });
+      input.addEventListener('change', () => { if (input.getAttribute('aria-invalid') === 'true') check(input); });
+    });
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const results = Object.keys(ids).map(check);
-    if (results.includes(false)) {
-      setStatus('Some fields need a fix before we can send this.', 'error');
-      form.querySelector('[aria-invalid="true"]').focus();
-      return;
-    }
-    const data = Object.fromEntries(new FormData(form));
+    const setStatus = (text, kind) => {
+      status.textContent = text;
+      status.className = 'form-status caption-2' + (kind ? ' is-' + kind : '');
+    };
 
-    if (!FORM_ENDPOINT) {
-      const body = `Name: ${data.name}\nRole: ${data.role}\nTown: ${data.town}\nContact: ${data.contact}\n\n${data.message || ''}`;
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('iPasada for ' + data.town)}&body=${encodeURIComponent(body)}`;
-      setStatus('Your email app should open with the message ready to send.', 'ok');
-      return;
-    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const results = inputs.map(check);
+      if (results.includes(false)) {
+        setStatus(t('form.fix'), 'error');
+        form.querySelector('[aria-invalid="true"]').focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      data.form = form.dataset.form;
+      data.language = lang();
 
-    button.disabled = true;
-    const label = button.textContent;
-    button.textContent = 'Sending';
-    setStatus('', '');
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      setStatus(`Thanks, ${data.name}. We will get back to you at ${data.contact}.`, 'ok');
-    } catch {
-      setStatus('Sending failed. Check your connection and try again.', 'error');
-    } finally {
-      button.disabled = false;
-      button.textContent = label;
-    }
+      if (!FORM_ENDPOINT) {
+        const lines = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+        const subject = form.dataset.form === 'waitlist' ? `iPasada waitlist: ${data.town}` : `iPasada for ${data.town}`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
+        setStatus(t('form.mail'), 'ok');
+        return;
+      }
+
+      button.disabled = true;
+      const label = button.innerHTML;
+      button.textContent = t('form.sending');
+      setStatus('', '');
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        inputs.forEach((i) => i.removeAttribute('aria-invalid'));
+        setStatus(form.dataset.form === 'waitlist'
+          ? t('form.okWaitlist', { town: data.town })
+          : t('form.ok', { name: data.name, contact: data.contact }), 'ok');
+      } catch {
+        setStatus(t('form.failed'), 'error');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = label;
+      }
+    });
   });
 })();
+
+/* ---------- Start ---------- */
+if (lang() === 'fil') applyLang('fil', false); else updateThemeLabel();

@@ -9,10 +9,12 @@ Plain HTML, CSS and JavaScript. No build step.
 | --- | --- |
 | `index.html` | The landing page |
 | `styles.css` | All styles (Manrope, Phosphor icons) |
-| `main.js` | Mobile menu, scroll reveals, tagline reveal, contact form |
+| `main.js` | Theme and language switches, mobile menu, scroll reveals, clips, tagline reveal, forms |
+| `i18n.js` | Filipino text for every `data-i18n` key on the page (English stays in `index.html`) |
 | `privacy.html`, `terms.html` | Short legal pages |
 | `404.html` | Branded not found page |
 | `assets/screens/` | Real screens cropped from the recorded app and portal walkthroughs |
+| `assets/clips/` | Short silent loops cut from the same recordings, with poster frames |
 
 ## Run it locally
 
@@ -21,6 +23,11 @@ python -m http.server 5180
 ```
 
 Then open http://localhost:5180.
+
+## Adding or changing text
+
+Give the element a `data-i18n="some.key"` and add `'some.key'` to `fil` in `i18n.js`. For an
+attribute such as `alt` or `placeholder`, use `data-i18n-attr="alt:some.key"`.
 
 ## Before going live
 
@@ -32,5 +39,6 @@ Fill in these placeholders:
   Without it, the form opens the visitor's email app with the message filled in.
 - `404.html` uses absolute links under `/ipasada-landing-page/`, the GitHub Pages path
   (https://xerman09.github.io/ipasada-landing-page/). Change them if the site moves to its own domain.
+- Have a native speaker review the Filipino text in `i18n.js`.
 - Replace the privacy and terms pages with the published versions from the portal's
   Terms/Privacy editor.
