@@ -48,8 +48,9 @@ Fill in these placeholders:
 - `{{dpo_email}}` in `privacy.html`.
 - Optional: set `FORM_ENDPOINT` in `main.js` to a form service that accepts a JSON POST.
   Without it, the form opens the visitor's email app with the message filled in.
-- `404.html` uses absolute links under `/ipasada-landing-page/`, the GitHub Pages path
-  (https://xerman09.github.io/ipasada-landing-page/). Change them if the site moves to its own domain.
+- `404.html` uses links from the root of the site (`/styles.css`), so it works at any address
+  depth on https://ipasada.usintellix.com. It will not work from a subfolder.
+- `.htaccess` blocks hidden files such as `.git` and turns on the 404 page. It needs Apache.
 - Have a native speaker review the Filipino text in `i18n.js`.
 - Replace the privacy and terms pages with the published versions from the portal's
   Terms/Privacy editor.

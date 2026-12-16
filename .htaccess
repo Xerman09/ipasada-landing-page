@@ -1,0 +1,6 @@
+# Hidden files and folders (.git, .github, .gitignore, this file) are never served.
+# /.well-known/ stays open because HTTPS certificate renewals use it.
+RedirectMatch 404 "/\.(?!well-known(/|$))"
+
+# Use our own "page not found" page.
+ErrorDocument 404 /404.html

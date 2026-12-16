@@ -2,6 +2,11 @@
 
 ## 2026-12-17
 
+- The live site no longer serves hidden files. Its `.git` folder was readable by anyone, which
+  exposed the site's full history and settings. A new `.htaccess` blocks it.
+- The "page not found" page now shows on the live site, and its links work there. Visitors were
+  getting the plain Apache error, and the links still pointed at the old GitHub Pages address.
+
 - Added a QR code to each app card, so someone reading the page on a computer can scan it and
   download the passenger or driver app straight to their phone. Phones show only the button. A
   code stays hidden until its APK is in `downloads/`, so it never leads to a missing file.
