@@ -36,6 +36,10 @@ The "Get the app" section links to `downloads/ipasada-passenger.apk` and
 The page checks for each file when it loads: if it is there, the button works and shows the
 file size; if not, the button is greyed out and says "Coming soon".
 
+Each card also has a QR code (`assets/qr-passenger.svg`, `assets/qr-driver.svg`) that opens
+`https://ipasada.usintellix.com/downloads/ipasada-<app>.apk`. Make new codes if the site's
+address or the file names change.
+
 ## Before going live
 
 Fill in these placeholders:

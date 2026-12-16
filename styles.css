@@ -482,6 +482,9 @@ p, li, dd { text-wrap: pretty; }
 .downloads { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: stretch; }
 .app-card { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .app-card .btn { margin-top: 12px; }
+.app-qr { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.app-qr[hidden] { display: none; }
+.app-qr img { flex: none; width: 128px; height: 128px; border-radius: 8px; border: 1px solid var(--line); }
 .app-icon {
   display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 4px;
   border-radius: 12px; background: var(--amber); color: var(--on-amber); font-size: 24px;
@@ -521,7 +524,7 @@ p, li, dd { text-wrap: pretty; }
   .heading-2 { font-size: 30px; line-height: 36px; }
   .heading-3 { font-size: 30px; line-height: 36px; }
   .heading-4 { font-size: 24px; line-height: 32px; }
-  .br-wide { display: none; }
+  .br-wide, .app-qr { display: none; }
   .tagline-section { padding: 96px 0; }
   .proof-row { grid-template-columns: 1fr; gap: 16px; }
   .proof-row > div { display: flex; align-items: baseline; gap: 12px; }

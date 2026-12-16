@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17
+
+- Added a QR code to each app card, so someone reading the page on a computer can scan it and
+  download the passenger or driver app straight to their phone. Phones show only the button. A
+  code stays hidden until its APK is in `downloads/`, so it never leads to a missing file.
+
 ## 2026-12-10
 
 - Added a "Get the app" section with download buttons for the passenger and driver Android

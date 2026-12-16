@@ -304,6 +304,8 @@ document.querySelectorAll('[data-lang-toggle]').forEach((b) =>
       .catch(() => {
         state[name] = { ok: false };
         a.classList.add('is-disabled');
+        const qr = document.querySelector(`[data-apk-qr="${name}"]`);
+        if (qr) qr.hidden = true; // never show a code that leads to a missing file
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
         a.removeAttribute('download');
