@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- The Privacy page now shows the full Privacy Policy (version 1.1) that passengers and drivers
+  accept in the apps, instead of a short placeholder. The store listings need a working privacy
+  policy link. A short part at the end covers this website's own forms and says it uses no
+  tracking cookies. If the policy is changed in the portal, copy the new text here too.
+
 - New "For drivers" section: a fair place in line, the terminal check in, earnings and boosts,
   discounts paid back in full, and how to join (sign up in the Rider app, endorsed by the TODA,
   approved by iPasada), with its own driver app buttons. The "tell me when iPasada opens in my
