@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- The FAQ now answers riders first, then drivers and TODAs, in 12 questions: how to book, booking
+  without a smartphone, fares, paying, SOS, whether iPasada is in your town, becoming a driver,
+  the fair queue, wallets and commission, deleting your account, data privacy and languages. The
+  search engine copy of the FAQ in the page head matches it, so Google can show the answers.
+
 - New "Delete your account" page (`delete-account.html`). Google Play asks for a web link where
   people can delete their account without the app. It gives the in-app steps for passengers and
   drivers (and what has to be settled first), a way to ask by email, and what is deleted and

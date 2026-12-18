@@ -37,16 +37,108 @@
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "Do drivers and passengers need a smartphone?", "acceptedAnswer": {"@type": "Answer", "text": "Drivers use the iPasada rider app on their phone. Passengers can use the app, or book through the TODA's hotline or a walk in desk, and they get SMS updates with the driver's name and boarding PIN."}},
-      {"@type": "Question", "name": "How is the queue kept fair?", "acceptedAnswer": {"@type": "Answer", "text": "A driver can only join a terminal's queue when the phone is within the terminal's check in radius, 50 m by default. Rides go to the first driver in line. Declining or not answering moves the driver to the back."}},
-      {"@type": "Question", "name": "Who sets the fares?", "acceptedAnswer": {"@type": "Answer", "text": "The TODA sets its fares in the portal. When the town has a fare ordinance, it is entered as a ceiling, and fare changes go through an approval step before passengers see them."}},
-      {"@type": "Question", "name": "What happens when a passenger sends an SOS?", "acceptedAnswer": {"@type": "Answer", "text": "The alert appears on the command center's live map with a chime, with the passenger, the driver and the ride. Staff mark it responding, resolve it, or close it as a false alarm, and every step is kept in the audit trail."}}
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I book a tricycle with iPasada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Get the iPasada app and sign up with your mobile number. Set your pickup and drop off, check the fare, and tap Book. A driver from your TODA's queue accepts the ride, and you board with your 4 digit PIN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a smartphone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can book through your TODA's hotline or walk in desk, and you get the driver's name and boarding PIN by SMS. Drivers use the iPasada Rider app on their phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sets the fares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your TODA sets its fares in the portal. When the town has a fare ordinance, it is entered as a ceiling, and fare changes go through an approval step before passengers see them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pay the driver in cash, or pay with GCash or Maya in the app. Promo codes and reward points come off your fare, and iPasada pays the driver the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I send an SOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The alert appears on the command center's live map with a chime, with you, the driver and the ride. Your emergency contacts get a text. Staff mark it responding or resolved, and every step is kept on record."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is iPasada in my town?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPasada opens town by town, with each TODA. If it is not in your town yet, leave your number or email in the form under the app downloads and we will tell you when it opens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I become an iPasada driver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sign up in the iPasada Rider app with your license and papers. Your TODA president endorses you and iPasada gives the final approval. You join the queue when your phone is at the terminal, within its check in radius."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the queue kept fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A driver can only join a terminal's queue when the phone is within the terminal's check in radius, 50 m by default. Rides go to the first driver in line. Declining or not answering moves the driver to the back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do drivers top up their wallet, and how does iPasada earn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPasada takes a commission on each completed trip from the driver's wallet, and the driver sees it on every trip. Drivers hand cash to their TODA, and the TODA president credits it in the portal. A wallet below zero is locked from the queue until it is topped up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I delete my account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the passenger app, go to Account, then Delete account. In the Rider app, go to Account, then Delete account. You can also ask without the app. See the delete your account page for the steps and what is kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data protected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPasada follows the Data Privacy Act of 2012 (RA 10173). Phone numbers stay private in trip chat, you can request a copy of your data, and staff actions are recorded in an audit trail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "English and Filipino in both apps. Cebuano and Ilocano are in draft and will be checked by native speakers before launch."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -546,43 +638,55 @@
     <section class="section section-alt" id="faq" aria-labelledby="faq-title">
       <div class="container container-narrow">
         <p class="eyebrow caption-3 reveal" data-i18n="faq.eyebrow">Questions</p>
-        <h2 class="heading-3 section-title reveal" id="faq-title" data-i18n="faq.title">What TODAs and towns ask us</h2>
+        <h2 class="heading-3 section-title reveal" id="faq-title" data-i18n="faq.title">What riders, drivers and TODAs ask us</h2>
         <div class="faq reveal">
           <details>
-            <summary class="title-2"><span data-i18n="faq.1q">Do drivers and passengers need a smartphone?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.1a">Drivers use the iPasada rider app on their phone. Passengers can use the app, or book through the TODA's hotline or a walk in desk, and they get SMS updates with the driver's name and boarding PIN.</p>
+            <summary class="title-2"><span data-i18n="faq.q1">How do I book a tricycle with iPasada?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q1a">Get the iPasada app and sign up with your mobile number. Set your pickup and drop off, check the fare, and tap Book. A driver from your TODA's queue accepts the ride, and you board with your 4 digit PIN.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.2q">How is the queue kept fair?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.2a">A driver can only join a terminal's queue when the phone is within the terminal's check in radius, 50 m by default. Rides go to the first driver in line. Declining or not answering moves the driver to the back.</p>
+            <summary class="title-2"><span data-i18n="faq.q2">Do I need a smartphone?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q2a">No. You can book through your TODA's hotline or walk in desk, and you get the driver's name and boarding PIN by SMS. Drivers use the iPasada Rider app on their phone.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.3q">Who sets the fares?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.3a">The TODA sets its fares in the portal. When the town has a fare ordinance, it is entered as a ceiling, and fare changes go through an approval step before passengers see them.</p>
+            <summary class="title-2"><span data-i18n="faq.q3">Who sets the fares?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q3a">Your TODA sets its fares in the portal. When the town has a fare ordinance, it is entered as a ceiling, and fare changes go through an approval step before passengers see them.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.4q">What happens when a passenger sends an SOS?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.4a">The alert appears on the command center's live map with a chime, with the passenger, the driver and the ride. Staff mark it responding, resolve it, or close it as a false alarm, and every step is kept in the audit trail.</p>
+            <summary class="title-2"><span data-i18n="faq.q4">How do I pay?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q4a">Pay the driver in cash, or pay with GCash or Maya in the app. Promo codes and reward points come off your fare, and iPasada pays the driver the difference.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.5q">How does iPasada earn money?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.5a">iPasada takes a commission on each completed trip from the driver's wallet, and the driver sees it on every trip. Each town can have its own rate. Ask us for the rate in your town.</p>
+            <summary class="title-2"><span data-i18n="faq.q5">What happens when I send an SOS?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q5a">The alert appears on the command center's live map with a chime, with you, the driver and the ride. Your emergency contacts get a text. Staff mark it responding or resolved, and every step is kept on record.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.6q">How do drivers top up their wallet?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.6a">They hand cash to the TODA, and the TODA president credits it in the portal. A wallet below zero is locked from the queue until it is topped up, so commissions never pile up.</p>
+            <summary class="title-2"><span data-i18n="faq.q6">Is iPasada in my town?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q6a">iPasada opens town by town, with each TODA. If it is not in your town yet, leave your number or email <a class="link-quiet" href="#waitlist-form">in the form under the app downloads</a> and we will tell you when it opens.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.7q">Can the town hall see what is happening?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.7a">Yes. The LGU gets a read only town view: every TODA, rides and alerts, a franchise registry with expiring papers, road restrictions, and a monthly report you can print or save as PDF.</p>
+            <summary class="title-2"><span data-i18n="faq.q7">How do I become an iPasada driver?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q7a">Sign up in the iPasada Rider app with your license and papers. Your TODA president endorses you and iPasada gives the final approval. You join the queue when your phone is at the terminal, within its check in radius.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.8q">Is passenger data protected?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.8a">iPasada follows the Data Privacy Act of 2012 (RA 10173). Phone numbers stay private in trip chat, passengers can request their data, and staff actions are recorded in an audit trail.</p>
+            <summary class="title-2"><span data-i18n="faq.q8">How is the queue kept fair?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q8a">A driver can only join a terminal's queue when the phone is within the terminal's check in radius, 50 m by default. Rides go to the first driver in line. Declining or not answering moves the driver to the back.</p>
           </details>
           <details>
-            <summary class="title-2"><span data-i18n="faq.9q">Which languages are supported?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p class="body-3" data-i18n="faq.9a">English and Filipino in both apps. Cebuano and Ilocano are in draft and will be checked by native speakers before launch.</p>
+            <summary class="title-2"><span data-i18n="faq.q9">How do drivers top up their wallet, and how does iPasada earn?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q9a">iPasada takes a commission on each completed trip from the driver's wallet, and the driver sees it on every trip. Drivers hand cash to their TODA, and the TODA president credits it in the portal. A wallet below zero is locked from the queue until it is topped up.</p>
+          </details>
+          <details>
+            <summary class="title-2"><span data-i18n="faq.q10">How do I delete my account?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q10a">In the passenger app, go to Account, then Delete account. In the Rider app, go to Account, then Delete account. You can also ask without the app. See the <a class="link-quiet" href="delete-account.html">delete your account page</a> for the steps and what is kept.</p>
+          </details>
+          <details>
+            <summary class="title-2"><span data-i18n="faq.q11">Is my data protected?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q11a">iPasada follows the Data Privacy Act of 2012 (RA 10173). Phone numbers stay private in trip chat, you can request a copy of your data, and staff actions are recorded in an audit trail.</p>
+          </details>
+          <details>
+            <summary class="title-2"><span data-i18n="faq.q12">Which languages are supported?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3" data-i18n="faq.q12a">English and Filipino in both apps. Cebuano and Ilocano are in draft and will be checked by native speakers before launch.</p>
           </details>
         </div>
       </div>
