@@ -210,9 +210,15 @@ window.IPASADA_I18N = {
     'err.town': 'Ilagay ang bayan o lungsod mo.',
     'err.contact': 'Maglagay ng mobile number gaya ng 09171234567 o email gaya ng name@email.com.',
 
-    'foot': 'Pila, biyahe at kaligtasan ng traysikel para sa mga bayan sa Pilipinas. © 2026 iPasada.',
-    'foot.privacy': 'Privacy',
-    'foot.terms': 'Mga tuntunin',
+    'foot': 'Booking ng traysikel, patas na pila at kaligtasan sa biyahe para sa mga bayan sa Pilipinas.',
+    'foot.h.app': 'Ang app',
+    'foot.h.toda': 'Mga TODA at bayan',
+    'foot.h.legal': 'Legal',
+    'foot.portal': 'Mag sign in sa portal',
+    'foot.privacy': 'Patakaran sa privacy',
+    'foot.terms': 'Mga tuntunin ng serbisyo',
+    'foot.delete': 'I delete ang account mo',
+    'foot.dpa': 'Pinangangasiwaan ng iPasada ang personal na datos ayon sa Data Privacy Act of 2012 (RA 10173).',
     'foot.contact': 'Makipag ugnayan',
 
     'alt.portal': 'Recording ng iPasada command center: ang live na pila sa terminal, compliance queue, geofence na mapa at isang bukas na SOS.',

@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- The footer now has three short columns: the app (get the app, drivers, FAQ), TODAs and towns
+  (for TODAs, portal sign in, contact) and legal (Privacy Policy, Terms of Service, delete your
+  account). A line says iPasada follows the Data Privacy Act (RA 10173). The 404 page links the
+  same legal pages and points its button at the app downloads.
+
 - A closing "Your next tricycle is a tap away" section at the bottom of the page, with the same
   passenger app buttons as the top, so people who read to the end don't have to scroll back up.
   It also links drivers to their app. The sticky phone button now says "Get the app" and steps

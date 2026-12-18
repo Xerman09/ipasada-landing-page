@@ -480,6 +480,12 @@ p, li, dd { text-wrap: pretty; }
 /* ---------- Footer ---------- */
 .footer { padding: 40px 0; border-top: 1px solid var(--line); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.footer-top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+.footer-brand { display: grid; gap: 12px; align-content: start; max-width: 320px; }
+.footer-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+.footer-head { color: var(--ink); margin: 0 0 12px; }
+.footer-cols .footer-links { flex-direction: column; gap: 8px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .footer-links { display: flex; gap: 24px; }
 .footer-links a { text-decoration: none; color: var(--muted); transition: color 300ms var(--ease); }
 .footer-links a:hover { color: var(--ink); }
@@ -579,6 +585,7 @@ p, li, dd { text-wrap: pretty; }
   .faq details p { padding-right: 0; }
   .footer { padding-bottom: 112px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-cols { gap: 32px; }
   .sticky-cta { display: block; }
 }
 
