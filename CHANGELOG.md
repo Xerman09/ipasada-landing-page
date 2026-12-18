@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- New "Fares" section explaining how a fare is set: from the TODA's fare table, with the town's
+  ordinance as the ceiling and approval before any change. It covers text bookings to unknown
+  places (the driver enters the fare on arrival, capped by the ordinance), promos and points, and
+  payment. It shows the real booking screen and no made up peso amounts.
+
 - The big scrolling tagline now speaks to riders: "The tricycle at your corner, a fare you know
   before you ride, a trip your family can follow." Its words still light up one at a time.
 

@@ -56,6 +56,14 @@ window.IPASADA_I18N = {
 
     'tagline': 'Ang traysikel sa kanto ninyo,<br>pamasaheng alam mo bago sumakay,<br>biyaheng nasusundan ng pamilya.',
 
+    'fare.eyebrow': 'Pamasahe',
+    'fare.title': 'Alamin ang pamasahe<br>bago sumakay',
+    'fare.sub': 'Kinukuwenta ng iPasada ang pamasahe mula sa fare table ng TODA mo. Ang ordinansa sa pamasahe ng bayan mo ang pinakamataas, at inaaprubahan muna ang anumang pagbabago bago ito makita ng pasahero.',
+    'fare.1': 'Makikita ang bawat bahagi ng pamasahe bago mag book: base fare, layo at anumang dagdag sa rush hour',
+    'fare.2': 'Nag book sa text papunta sa lugar na hindi pa alam ng iPasada? Ilalagay ng driver ang pamasahe pagdating, hindi lalampas sa pamasahe ng bayan para sa layong tinakbo, at matatanggap mo ito sa SMS',
+    'fare.3': 'Nababawas sa pamasahe ang promo code at points, at ang iPasada ang nagbabayad ng kulang sa driver',
+    'fare.4': 'Magbayad ng cash, GCash o Maya',
+
     'feat.eyebrow': 'Isang network, tatlong app',
     'feat.title': 'Para sa mga taong<br>nagpapatakbo ng traysikel',
     'feat.drv.tag': 'Rider app',
@@ -196,6 +204,7 @@ window.IPASADA_I18N = {
     'alt.driver': 'Recording ng rider app: ang puwesto ng driver sa pila, bagong alok na sakay, ang sundo, at paglalagay ng boarding PIN ng pasahero.',
     'alt.dnew': 'Bagong alok na sakay sa rider app, 15 piso, may sundo, hatid at bilin na may bagahe ang pasahero.',
     'alt.pax': 'Recording ng passenger app: pagpili ng sakay at pamasahe, paghahanap ng traysikel, boarding PIN, at driver na papunta na.',
+    'alt.fare': 'Booking screen ng passenger app na may kabuuang pamasahe, bilin para sa driver, at pagpili ng cash, GCash o Maya bago mag book.',
     'alt.sos': 'Recording ng SOS command center na may live na mapa ng San Pablo at isang SOS na tumunog.',
   },
 
