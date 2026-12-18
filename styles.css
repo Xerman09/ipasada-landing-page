@@ -389,12 +389,13 @@ p, li, dd { text-wrap: pretty; }
 .mini h3 { margin-bottom: 8px; }
 .mini p { color: var(--muted); }
 
-/* ---------- Passengers and drivers ---------- */
-.riders { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start; }
-.rider-card { padding: 32px; }
-.rider-card h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
-.rider-card h3 i { font-size: 24px; color: var(--accent-ink); }
-.rider-card .ticks li { color: var(--muted); }
+/* ---------- Drivers ---------- */
+.drv-join { margin-top: 32px; padding: 24px; display: grid; gap: 12px; }
+.drv-join .store-group { margin-top: 4px; }
+
+/* ---------- Waitlist ---------- */
+.waitlist-row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 64px; }
+.waitlist-copy { display: grid; gap: 12px; max-width: 480px; }
 
 .segmented { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .segmented legend { padding: 0; margin-bottom: 8px; grid-column: 1 / -1; }
@@ -526,9 +527,9 @@ p, li, dd { text-wrap: pretty; }
   .feature-flip .feature-copy { order: 0; }
   .hero-grid { grid-template-columns: 1fr; }
   .grid-6, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .riders, .downloads { grid-template-columns: 1fr 1fr; }
+  .downloads { grid-template-columns: 1fr 1fr; }
+  .waitlist-row { grid-template-columns: 1fr; gap: 24px; }
   .install-card { grid-column: 1 / -1; }
-  .waitlist { grid-column: 1 / -1; }
 }
 
 @media (max-width: 1080px) {
@@ -548,10 +549,10 @@ p, li, dd { text-wrap: pretty; }
   .heading-4 { font-size: 24px; line-height: 32px; }
   .br-wide, .app-qr { display: none; }
   .tagline-section { padding: 96px 0; }
-  .compare, .steps, .grid-6, .grid-4, .riders, .downloads { grid-template-columns: 1fr; }
+  .compare, .steps, .grid-6, .grid-4, .downloads { grid-template-columns: 1fr; }
   .extras { display: grid; gap: 12px; }
   .extras li { align-items: flex-start; }
-  .compare-card, .step, .form, .rider-card, .app-card, .install-card { padding: 24px; }
+  .compare-card, .step, .form, .app-card, .install-card { padding: 24px; }
   #todas .grid-6 { margin-bottom: 64px; }
   .toda-actions .btn { width: 100%; }
   .phones-pair .phone { width: 160px; }

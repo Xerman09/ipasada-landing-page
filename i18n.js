@@ -5,7 +5,7 @@
 window.IPASADA_I18N = {
   fil: {
     'skip': 'Lumaktaw sa nilalaman',
-    'nav.features': 'Mga feature',
+    'nav.drivers': 'Para sa driver',
     'nav.download': 'Kunin ang app',
     'nav.how': 'Paano gumagana',
     'nav.todas': 'Para sa TODA',
@@ -66,6 +66,11 @@ window.IPASADA_I18N = {
 
     'feat.eyebrow': 'Isang network, tatlong app',
     'feat.title': 'Para sa mga taong<br>nagpapatakbo ng traysikel',
+    'drv.eyebrow': 'Para sa mga driver',
+    'drv.title': 'Mamasada para sa TODA mo<br>nang may patas na puwesto sa pila',
+    'drv.join.t': 'Paano sumali',
+    'drv.join.d': 'Mag sign up sa iPasada Rider app gamit ang lisensya at papeles mo. Ieendorso ka ng presidente ng TODA mo, at ang iPasada ang magbibigay ng huling apruba.',
+    'drv.get': 'Kunin ang app ng driver',
     'feat.drv.tag': 'Rider app',
     'feat.drv.t': 'Patas na puwesto sa pila, bawat shift',
     'feat.drv.d': 'Nakikita ng driver ang puwesto niya at ang tagal ng hintay. Napupunta ang sakay sa nauuna sa pila, kasama na ang pamasahe, sundo at hatid, at anumang bilin ng pasahero.',
@@ -130,6 +135,8 @@ window.IPASADA_I18N = {
     'dl.how.2': 'Buksan ang file kapag tapos na ang download.',
     'dl.how.3': 'Kung magtanong ang phone, payagan ang install mula sa browser, saka pindutin ang Install.',
     'dl.ios': 'Malapit nang dumating sa App Store ang app para sa iPhone.',
+    'wl.lead': 'Wala pa sa bayan mo?',
+    'wl.sub': 'Bayan bayan ang pagbukas ng iPasada, kasama ang bawat TODA. Iwan ang numero o email mo at sasabihan ka namin kapag puwede ka nang sumakay o mamasada kung saan ka nakatira.',
     'wl.title': 'Sabihan ako kapag bukas na ang iPasada sa bayan ko',
     'wl.role': 'Ako ay',
     'wl.pax': 'Pasahero',

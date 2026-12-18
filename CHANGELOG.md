@@ -2,6 +2,12 @@
 
 ## 2026-12-19
 
+- New "For drivers" section: a fair place in line, the terminal check in, earnings and boosts,
+  discounts paid back in full, and how to join (sign up in the Rider app, endorsed by the TODA,
+  approved by iPasada), with its own driver app buttons. The "tell me when iPasada opens in my
+  town" form moved under the app downloads with a short note on why. The old feature and "Ride
+  with iPasada" blocks are gone, and the nav's "Features" link is now "Drivers".
+
 - New "Fares" section explaining how a fare is set: from the TODA's fare table, with the town's
   ordinance as the ceiling and approval before any change. It covers text bookings to unknown
   places (the driver enters the fare on arrival, capped by the ordinance), promos and points, and

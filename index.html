@@ -60,7 +60,7 @@
         <span class="title-3"><span class="brand-i">i</span>Pasada</span>
       </a>
       <ul class="nav-links">
-        <li><a class="title-4" href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a class="title-4" href="#drivers" data-i18n="nav.drivers">Drivers</a></li>
         <li><a class="title-4" href="#download" data-i18n="nav.download">Get the app</a></li>
         <li><a class="title-4" href="#how" data-i18n="nav.how">How it works</a></li>
         <li><a class="title-4" href="#todas" data-i18n="nav.todas">For TODAs</a></li>
@@ -82,7 +82,7 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <ul>
-      <li><a class="heading-5" href="#features" data-i18n="nav.features">Features</a></li>
+      <li><a class="heading-5" href="#drivers" data-i18n="nav.drivers">Drivers</a></li>
       <li><a class="heading-5" href="#download" data-i18n="nav.download">Get the app</a></li>
       <li><a class="heading-5" href="#how" data-i18n="nav.how">How it works</a></li>
       <li><a class="heading-5" href="#todas" data-i18n="nav.todas">For TODAs</a></li>
@@ -258,22 +258,39 @@
       </div>
     </section>
 
-    <!-- Features -->
-    <section class="section" id="features" aria-labelledby="features-title">
+    <!-- Drivers -->
+    <section class="section" id="drivers" aria-labelledby="drivers-title">
       <div class="container">
-        <p class="eyebrow caption-3 reveal" data-i18n="feat.eyebrow">One network, three apps</p>
-        <h2 class="heading-3 section-title reveal" id="features-title" data-i18n="feat.title">Built for the people<br>who keep tricycles moving</h2>
-
-        <div class="feature reveal">
+        <div class="feature feature-last reveal">
           <div class="feature-copy">
-            <p class="feature-tag caption-3"><i class="ph ph-steering-wheel" aria-hidden="true"></i> <span data-i18n="feat.drv.tag">Rider app</span></p>
-            <h3 class="heading-4" data-i18n="feat.drv.t">A fair place in line, every shift</h3>
+            <p class="eyebrow caption-3" data-i18n="drv.eyebrow">For drivers</p>
+            <h2 class="heading-3" id="drivers-title" data-i18n="drv.title">Drive for your TODA<br>with a fair place in line</h2>
             <p class="body-3" data-i18n="feat.drv.d">Drivers see their spot and the wait. A ride goes to the first in line with the fare, pickup and drop off already on screen, plus any note from the passenger.</p>
             <ul class="ticks body-6">
+              <li><i class="ph ph-list-numbers" aria-hidden="true"></i> <span data-i18n="rid.drv.1">A fair place in line that no one can skip</span></li>
               <li><i class="ph ph-map-pin" aria-hidden="true"></i> <span data-i18n="feat.drv.1">Joins the queue only within the terminal's check in radius</span></li>
-              <li><i class="ph ph-camera" aria-hidden="true"></i> <span data-i18n="feat.drv.2">A selfie check before the shift, matched to the license photo</span></li>
-              <li><i class="ph ph-wallet" aria-hidden="true"></i> <span data-i18n="feat.drv.3">Wallet, trip history and earnings by day and week</span></li>
+              <li><i class="ph ph-chart-line-up" aria-hidden="true"></i> <span data-i18n="rid.drv.3">Earnings by day and week, plus goals, streaks and boosts</span></li>
+              <li><i class="ph ph-hand-coins" aria-hidden="true"></i> <span data-i18n="rid.drv.4">Discounts paid back to your wallet in full</span></li>
             </ul>
+            <div class="drv-join card">
+              <h3 class="title-3" data-i18n="drv.join.t">How to join</h3>
+              <p class="body-6 muted" data-i18n="drv.join.d">Sign up in the iPasada Rider app with your license and papers. Your TODA president endorses you, and iPasada gives the final approval.</p>
+              <div class="store-group" data-store-group="driver">
+                <a class="store-btn" data-store="driver:play" hidden>
+                  <i class="ph ph-google-play-logo" aria-hidden="true"></i>
+                  <span><small class="caption-5" data-i18n="store.play.pre">Get it on</small><b class="title-3">Google Play</b></span>
+                </a>
+                <a class="store-btn" data-store="driver:appStore" hidden>
+                  <i class="ph ph-apple-logo" aria-hidden="true"></i>
+                  <span><small class="caption-5" data-i18n="store.apple.pre">Download on the</small><b class="title-3">App Store</b></span>
+                </a>
+                <a class="btn btn-primary btn-md apk-primary" href="downloads/ipasada-driver.apk" download data-apk="driver">
+                  <i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n="drv.get">Get the driver app</span>
+                </a>
+                <a class="link-quiet body-5 apk-quiet" href="#download" data-i18n="hero.apkQuiet">Or get the Android APK</a>
+                <p class="caption-5 muted apk-primary" data-apk-meta="driver">Android APK</p>
+              </div>
+            </div>
           </div>
           <div class="feature-visual phones-pair">
             <figure class="phone">
@@ -285,52 +302,11 @@
             <figure class="phone phone-offset"><img src="assets/screens/d-new.webp" width="420" height="908" loading="lazy" alt="Rider app new ride offer for 15 pesos with pickup, drop off and a note that the passenger has bags." data-i18n-attr="alt:alt.dnew"></figure>
           </div>
         </div>
-
-      </div>
-    </section>
-
-    <!-- Passengers and drivers -->
-    <section class="section section-alt" id="riders" aria-labelledby="riders-title">
-      <div class="container">
-        <p class="eyebrow caption-3 reveal" data-i18n="rid.eyebrow">For passengers and drivers</p>
-        <h2 class="heading-3 section-title reveal" id="riders-title" data-i18n="rid.title">Ride with iPasada<br>when it opens in your town</h2>
-        <div class="riders reveal">
-          <article class="card rider-card">
-            <h3 class="title-2"><i class="ph ph-steering-wheel" aria-hidden="true"></i> <span data-i18n="rid.drv.t">Drivers get</span></h3>
-            <ul class="ticks body-6">
-              <li><i class="ph ph-list-numbers" aria-hidden="true"></i> <span data-i18n="rid.drv.1">A fair place in line that no one can skip</span></li>
-              <li><i class="ph ph-map-trifold" aria-hidden="true"></i> <span data-i18n="rid.drv.2">The fare, pickup and drop off before you accept</span></li>
-              <li><i class="ph ph-chart-line-up" aria-hidden="true"></i> <span data-i18n="rid.drv.3">Earnings by day and week, plus goals, streaks and boosts</span></li>
-              <li><i class="ph ph-hand-coins" aria-hidden="true"></i> <span data-i18n="rid.drv.4">Discounts paid back to your wallet in full</span></li>
-            </ul>
-          </article>
-
-          <form class="card form waitlist" id="waitlist-form" novalidate data-form="waitlist">
-            <h3 class="title-2" data-i18n="wl.title">Tell me when iPasada opens in my town</h3>
-            <fieldset class="segmented">
-              <legend class="title-4" data-i18n="wl.role">I am a</legend>
-              <label><input type="radio" name="role" value="Passenger" checked> <span class="body-5" data-i18n="wl.pax">Passenger</span></label>
-              <label><input type="radio" name="role" value="Driver"> <span class="body-5" data-i18n="wl.drv">Driver</span></label>
-            </fieldset>
-            <div class="field">
-              <label class="title-4" for="w-town" data-i18n="f.town">Town or city</label>
-              <input id="w-town" name="town" type="text" autocomplete="address-level2" placeholder="San Pablo City, Laguna" required data-rule="text">
-              <p class="field-error caption-2" hidden data-i18n="err.town">Enter your town or city.</p>
-            </div>
-            <div class="field">
-              <label class="title-4" for="w-contact" data-i18n="f.contact">Mobile number or email</label>
-              <input id="w-contact" name="contact" type="text" autocomplete="email" placeholder="09171234567" required data-rule="contact">
-              <p class="field-error caption-2" hidden data-i18n="err.contact">Enter a mobile number like 09171234567 or an email like name@email.com.</p>
-            </div>
-            <button class="btn btn-primary btn-md btn-block" type="submit" data-i18n="wl.submit">Notify me</button>
-            <p class="form-status caption-2" role="status" aria-live="polite"></p>
-          </form>
-        </div>
       </div>
     </section>
 
     <!-- Download the apps -->
-    <section class="section" id="download" aria-labelledby="download-title">
+    <section class="section section-alt" id="download" aria-labelledby="download-title">
       <div class="container">
         <p class="eyebrow caption-3 reveal" data-i18n="dl.eyebrow">Get the app</p>
         <h2 class="heading-3 section-title reveal" id="download-title" data-i18n="dl.title">One app to ride,<br>one app to drive</h2>
@@ -392,6 +368,32 @@
             </ol>
             <p class="caption-2 muted" data-store-fallback="passenger:appStore" data-i18n="dl.ios">The iPhone app is coming to the App Store.</p>
           </aside>
+        </div>
+        <div class="waitlist-row reveal">
+          <div class="waitlist-copy">
+            <h3 class="heading-5" data-i18n="wl.lead">Not in your town yet?</h3>
+            <p class="body-3 muted" data-i18n="wl.sub">iPasada opens town by town, with each TODA. Leave your number or email and we will tell you when you can ride or drive where you live.</p>
+          </div>
+          <form class="card form waitlist" id="waitlist-form" novalidate data-form="waitlist">
+            <h3 class="title-2" data-i18n="wl.title">Tell me when iPasada opens in my town</h3>
+            <fieldset class="segmented">
+              <legend class="title-4" data-i18n="wl.role">I am a</legend>
+              <label><input type="radio" name="role" value="Passenger" checked> <span class="body-5" data-i18n="wl.pax">Passenger</span></label>
+              <label><input type="radio" name="role" value="Driver"> <span class="body-5" data-i18n="wl.drv">Driver</span></label>
+            </fieldset>
+            <div class="field">
+              <label class="title-4" for="w-town" data-i18n="f.town">Town or city</label>
+              <input id="w-town" name="town" type="text" autocomplete="address-level2" placeholder="San Pablo City, Laguna" required data-rule="text">
+              <p class="field-error caption-2" hidden data-i18n="err.town">Enter your town or city.</p>
+            </div>
+            <div class="field">
+              <label class="title-4" for="w-contact" data-i18n="f.contact">Mobile number or email</label>
+              <input id="w-contact" name="contact" type="text" autocomplete="email" placeholder="09171234567" required data-rule="contact">
+              <p class="field-error caption-2" hidden data-i18n="err.contact">Enter a mobile number like 09171234567 or an email like name@email.com.</p>
+            </div>
+            <button class="btn btn-primary btn-md btn-block" type="submit" data-i18n="wl.submit">Notify me</button>
+            <p class="form-status caption-2" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
