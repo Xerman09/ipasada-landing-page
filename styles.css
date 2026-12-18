@@ -257,16 +257,35 @@ p, li, dd { text-wrap: pretty; }
   margin-bottom: 16px;
 }
 .hero-sub { color: var(--muted); margin-bottom: 32px; }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; }
+.hero-actions { margin-bottom: 48px; }
 
-.proof-row {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 680px;
-  padding-top: 24px; border-top: 1px solid var(--line);
+.hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+.hero-phones { position: relative; display: flex; justify-content: center; padding: 0 0 48px; }
+.hero-phone-main { width: 280px; position: relative; z-index: 1; }
+.hero-phone-side { position: absolute; width: 200px; right: 0; bottom: 0; transform: rotate(4deg); }
+
+.trust-row { display: grid; gap: 12px; max-width: 680px; padding-top: 24px; border-top: 1px solid var(--line); }
+.trust-row li { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.trust-row i { font-size: 20px; color: var(--accent-ink); flex: none; }
+
+/* Store buttons: shown only when the store link is set (main.js STORE_LINKS). */
+.store-group { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.store-group.has-store .apk-primary, .store-group:not(.has-store) .apk-quiet { display: none; }
+.store-group .apk-primary.caption-5 { flex-basis: 100%; margin-top: -4px; }
+.store-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 16px 8px 12px; border-radius: 12px;
+  background: var(--ink); color: var(--bg); text-decoration: none;
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease);
 }
-.proof-row dd { color: var(--muted); margin-top: 4px; }
-
-.hero-visual { position: relative; padding: 0 0 48px 96px; }
-.phone-hero { position: absolute; left: 0; bottom: 0; width: 20%; max-width: 220px; }
+.store-btn[hidden] { display: none; }
+.store-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+.store-btn:active { transform: scale(0.98); }
+.store-btn i { font-size: 24px; }
+.store-btn span { display: grid; text-align: left; }
+.store-btn small { opacity: 0.8; }
+.link-quiet.is-disabled { opacity: 0.5; pointer-events: none; text-decoration: none; }
+[data-store-fallback][hidden] { display: none; }
 
 /* Device frames */
 .browser {
@@ -297,21 +316,6 @@ p, li, dd { text-wrap: pretty; }
 :root[data-theme="dark"] .phone { outline: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phone { outline: 1px solid var(--line); } }
 .phone img, .phone video { border-radius: 16px; width: 100%; }
-
-/* ---------- Who it's for ---------- */
-.audience { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.audience-card {
-  display: flex; flex-direction: column; gap: 8px; padding: 24px;
-  text-decoration: none;
-  transition: transform 500ms var(--ease), border-color 300ms var(--ease);
-}
-.audience-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
-.audience-card:active { transform: scale(0.98); }
-.audience-card > i { font-size: 24px; color: var(--accent-ink); margin-bottom: 8px; }
-.audience-card p { color: var(--muted); flex: 1; }
-.audience-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--ink); }
-.audience-link i { transition: transform 300ms var(--ease); }
-.audience-card:hover .audience-link i { transform: translateX(4px); }
 
 /* ---------- Problem to solution ---------- */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -481,7 +485,7 @@ p, li, dd { text-wrap: pretty; }
 /* ---------- Download the apps ---------- */
 .downloads { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: stretch; }
 .app-card { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.app-card .btn { margin-top: 12px; }
+.app-card .app-actions { margin-top: 12px; }
 .app-qr { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
 .app-qr[hidden] { display: none; }
 .app-qr img { flex: none; width: 128px; height: 128px; border-radius: 8px; border: 1px solid var(--line); }
@@ -502,8 +506,8 @@ p, li, dd { text-wrap: pretty; }
 @media (max-width: 1024px) {
   .feature, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
   .feature-flip .feature-copy { order: 0; }
-  .hero-visual { padding-left: 64px; }
-  .grid-6, .audience { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid { grid-template-columns: 1fr; }
+  .grid-6 { grid-template-columns: repeat(2, 1fr); }
   .riders, .downloads { grid-template-columns: 1fr 1fr; }
   .install-card { grid-column: 1 / -1; }
   .waitlist { grid-column: 1 / -1; }
@@ -526,16 +530,13 @@ p, li, dd { text-wrap: pretty; }
   .heading-4 { font-size: 24px; line-height: 32px; }
   .br-wide, .app-qr { display: none; }
   .tagline-section { padding: 96px 0; }
-  .proof-row { grid-template-columns: 1fr; gap: 16px; }
-  .proof-row > div { display: flex; align-items: baseline; gap: 12px; }
-  .proof-row dt { min-width: 80px; }
-  .compare, .steps, .grid-6, .audience, .riders, .downloads { grid-template-columns: 1fr; }
+  .compare, .steps, .grid-6, .riders, .downloads { grid-template-columns: 1fr; }
   .compare-card, .step, .form, .rider-card, .app-card, .install-card { padding: 24px; }
   .phones-pair .phone { width: 160px; }
   .phone-offset { margin-top: 32px; }
   .phone-single { width: 220px; }
-  .hero-visual { padding-left: 24px; padding-bottom: 40px; }
-  .phone-hero { width: 32%; }
+  .hero-phone-main { width: 220px; }
+  .hero-phone-side { width: 150px; right: 0; }
   .live-pill span { display: none; }
   .faq details p { padding-right: 0; }
   .footer { padding-bottom: 112px; }
@@ -548,7 +549,7 @@ p, li, dd { text-wrap: pretty; }
   .js .reveal { transform: none; transition: opacity 300ms var(--ease); }
   .tagline .word { opacity: 1; transition: none; }
   .mobile-menu li, .sticky-cta { transform: none; }
-  .btn:hover, .mini:hover, .audience-card:hover { transform: none; }
+  .btn:hover, .mini:hover, .store-btn:hover { transform: none; }
   .faq details[open] p { animation: none; }
   .live-pill i { animation: none; }
 }

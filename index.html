@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>iPasada: every tricycle terminal on one screen</title>
-  <meta name="description" content="iPasada runs fair first in, first out tricycle queues for TODAs, shows passengers the fare before they ride, and sends every SOS to a command center. Built for Philippine towns.">
+  <title>iPasada: book a tricycle from your TODA terminal</title>
+  <meta name="description" content="Book a tricycle from your TODA terminal with iPasada. See the fare before you ride, get a checked driver from the terminal queue, share your trip, and pay with cash, GCash or Maya.">
   <meta name="theme-color" content="#FFFCF7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.png" type="image/png">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="iPasada: every tricycle terminal on one screen">
-  <meta property="og:description" content="Fair queues for drivers, a known fare for passengers, and a town that sees every ride.">
+  <meta property="og:title" content="iPasada: book a tricycle from your TODA terminal">
+  <meta property="og:description" content="The fare before you ride, a checked driver from the terminal queue, and SOS on every trip.">
   <meta property="og:image" content="assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="iPasada: every tricycle terminal on one screen">
-  <meta name="twitter:description" content="Fair queues for drivers, a known fare for passengers, and a town that sees every ride.">
+  <meta name="twitter:title" content="iPasada: book a tricycle from your TODA terminal">
+  <meta name="twitter:description" content="The fare before you ride, a checked driver from the terminal queue, and SOS on every trip.">
   <meta name="twitter:image" content="assets/og-image.png">
 
   <!-- Apply the saved theme and language before first paint. -->
@@ -60,7 +60,6 @@
         <span class="title-3"><span class="brand-i">i</span>Pasada</span>
       </a>
       <ul class="nav-links">
-        <li><a class="title-4" href="#audience" data-i18n="nav.audience">Who it's for</a></li>
         <li><a class="title-4" href="#features" data-i18n="nav.features">Features</a></li>
         <li><a class="title-4" href="#download" data-i18n="nav.download">Get the app</a></li>
         <li><a class="title-4" href="#how" data-i18n="nav.how">How it works</a></li>
@@ -82,7 +81,6 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <ul>
-      <li><a class="heading-5" href="#audience" data-i18n="nav.audience">Who it's for</a></li>
       <li><a class="heading-5" href="#features" data-i18n="nav.features">Features</a></li>
       <li><a class="heading-5" href="#download" data-i18n="nav.download">Get the app</a></li>
       <li><a class="heading-5" href="#how" data-i18n="nav.how">How it works</a></li>
@@ -96,64 +94,41 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow caption-3" data-i18n="hero.eyebrow">For TODAs and town halls</p>
-          <h1 class="heading-1 hero-title" data-i18n="hero.title">Every tricycle terminal,<br class="br-wide"> on one screen</h1>
-          <p class="body-3 hero-sub" data-i18n="hero.sub">iPasada gives your TODA a fair first in, first out queue, shows passengers the fare before they ride, and sends every SOS to a command center that answers.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-md" href="#contact"><span data-i18n="cta">Bring iPasada to your town</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="link-quiet body-5" href="#how" data-i18n="hero.secondary">See how it works</a>
+          <p class="eyebrow caption-3" data-i18n="hero.eyebrow">Tricycle rides for Philippine towns</p>
+          <h1 class="heading-1 hero-title" data-i18n="hero.title">Book a TODA tricycle<br class="br-wide"> from your phone</h1>
+          <p class="body-3 hero-sub" data-i18n="hero.sub">See the full fare before you ride, get a checked driver from the terminal queue, and share your trip with family. Pay with cash, GCash or Maya.</p>
+          <div class="hero-actions store-group" data-store-group="passenger">
+            <a class="store-btn" data-store="passenger:play" hidden>
+              <i class="ph ph-google-play-logo" aria-hidden="true"></i>
+              <span><small class="caption-5" data-i18n="store.play.pre">Get it on</small><b class="title-3">Google Play</b></span>
+            </a>
+            <a class="store-btn" data-store="passenger:appStore" hidden>
+              <i class="ph ph-apple-logo" aria-hidden="true"></i>
+              <span><small class="caption-5" data-i18n="store.apple.pre">Download on the</small><b class="title-3">App Store</b></span>
+            </a>
+            <a class="btn btn-primary btn-md apk-primary" href="downloads/ipasada-passenger.apk" download data-apk="passenger">
+              <i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n="hero.apk">Get the passenger app</span>
+            </a>
+            <a class="link-quiet body-5 apk-quiet" href="#download" data-i18n="hero.apkQuiet">Or get the Android APK</a>
+            <p class="caption-5 muted apk-primary" data-apk-meta="passenger">Android APK</p>
           </div>
-          <dl class="proof-row">
-            <div><dt class="heading-5">50 m</dt><dd class="caption-2" data-i18n="proof.1">terminal check before a driver can join the line</dd></div>
-            <div><dt class="heading-5" data-i18n="proof.2t">4 digit</dt><dd class="caption-2" data-i18n="proof.2">boarding PIN, so the right passenger rides</dd></div>
-            <div><dt class="heading-5">10%</dt><dd class="caption-2" data-i18n="proof.3">commission, shown to the driver on each trip</dd></div>
-          </dl>
+          <ul class="trust-row">
+            <li class="caption-2"><i class="ph ph-identification-badge" aria-hidden="true"></i> <span data-i18n="trust.1">Drivers from accredited TODAs, checked before their first trip</span></li>
+            <li class="caption-2"><i class="ph ph-scales" aria-hidden="true"></i> <span data-i18n="trust.2">Fares held to your town's ordinance</span></li>
+            <li class="caption-2"><i class="ph ph-siren" aria-hidden="true"></i> <span data-i18n="trust.3">SOS on every ride</span></li>
+          </ul>
         </div>
 
-        <div class="hero-visual">
-          <figure class="browser">
-            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em class="caption-5">iPasada portal</em><b class="live-pill caption-3"><i></i><span data-i18n="live">Real recording</span></b></div>
-            <video class="clip" muted loop playsinline preload="metadata" poster="assets/clips/portal-poster.webp" width="1280" height="720"
-              aria-label="Recording of the iPasada command center: the live terminal queue, compliance queue, geofence map and an open SOS alert." data-i18n-attr="aria-label:alt.portal">
-              <source src="assets/clips/portal.mp4" type="video/mp4">
+        <div class="hero-visual hero-phones">
+          <figure class="phone hero-phone-main">
+            <video class="clip" muted loop playsinline preload="metadata" poster="assets/clips/passenger-poster.webp" width="420" height="908"
+              aria-label="Recording of the passenger app: choosing a ride and seeing the fare, finding a tricycle, the boarding PIN, and the driver on the way." data-i18n-attr="aria-label:alt.pax">
+              <source src="assets/clips/passenger.mp4" type="video/mp4">
             </video>
           </figure>
-          <figure class="phone phone-hero">
+          <figure class="phone hero-phone-side">
             <img src="assets/screens/p-pickup.webp" width="420" height="908" alt="Passenger app showing the driver at the pickup, a four digit boarding PIN, and a slide to send SOS button." data-i18n-attr="alt:alt.pickup">
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who it's for -->
-    <section class="section section-tight" id="audience" aria-labelledby="audience-title">
-      <div class="container">
-        <h2 class="sr-only" id="audience-title" data-i18n="nav.audience">Who it's for</h2>
-        <div class="audience reveal">
-          <a class="card audience-card" href="#how">
-            <i class="ph ph-users-three" aria-hidden="true"></i>
-            <h3 class="title-2" data-i18n="aud.toda.t">TODA presidents</h3>
-            <p class="body-6" data-i18n="aud.toda.d">Run the queue, vet drivers, set fares and credit wallets from one portal.</p>
-            <span class="audience-link caption-1"><span data-i18n="aud.toda.l">How setup works</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
-          </a>
-          <a class="card audience-card" href="#town">
-            <i class="ph ph-buildings" aria-hidden="true"></i>
-            <h3 class="title-2" data-i18n="aud.lgu.t">Town halls</h3>
-            <p class="body-6" data-i18n="aud.lgu.d">See every TODA and ride, hold fares to the ordinance, and catch expiring franchises.</p>
-            <span class="audience-link caption-1"><span data-i18n="aud.lgu.l">What the town sees</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
-          </a>
-          <a class="card audience-card" href="#riders">
-            <i class="ph ph-steering-wheel" aria-hidden="true"></i>
-            <h3 class="title-2" data-i18n="aud.drv.t">Drivers</h3>
-            <p class="body-6" data-i18n="aud.drv.d">A fair place in line, the fare before you accept, and your earnings by day and week.</p>
-            <span class="audience-link caption-1"><span data-i18n="aud.drv.l">What drivers get</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
-          </a>
-          <a class="card audience-card" href="#riders">
-            <i class="ph ph-user" aria-hidden="true"></i>
-            <h3 class="title-2" data-i18n="aud.pax.t">Passengers</h3>
-            <p class="body-6" data-i18n="aud.pax.d">The fare upfront, a boarding PIN, a live trip to share, and SOS on every ride.</p>
-            <span class="audience-link caption-1"><span data-i18n="aud.pax.l">What passengers get</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
-          </a>
         </div>
       </div>
     </section>
@@ -350,16 +325,27 @@
     <!-- Download the apps -->
     <section class="section" id="download" aria-labelledby="download-title">
       <div class="container">
-        <p class="eyebrow caption-3 reveal" data-i18n="dl.eyebrow">Android apps</p>
-        <h2 class="heading-3 section-title reveal" id="download-title" data-i18n="dl.title">Get the iPasada apps<br>on your Android phone</h2>
+        <p class="eyebrow caption-3 reveal" data-i18n="dl.eyebrow">Get the app</p>
+        <h2 class="heading-3 section-title reveal" id="download-title" data-i18n="dl.title">One app to ride,<br>one app to drive</h2>
         <div class="downloads reveal">
           <article class="card app-card">
             <span class="app-icon" aria-hidden="true"><i class="ph ph-user"></i></span>
             <h3 class="title-2" data-i18n="dl.pax.t">iPasada for passengers</h3>
             <p class="body-6 muted" data-i18n="dl.pax.d">Book a tricycle, see the fare first, and share your trip with family.</p>
-            <a class="btn btn-primary btn-md" href="downloads/ipasada-passenger.apk" download data-apk="passenger">
-              <i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n="dl.pax.btn">Download for passengers</span>
-            </a>
+            <div class="store-group app-actions" data-store-group="passenger">
+              <a class="store-btn" data-store="passenger:play" hidden>
+                <i class="ph ph-google-play-logo" aria-hidden="true"></i>
+                <span><small class="caption-5" data-i18n="store.play.pre">Get it on</small><b class="title-3">Google Play</b></span>
+              </a>
+              <a class="store-btn" data-store="passenger:appStore" hidden>
+                <i class="ph ph-apple-logo" aria-hidden="true"></i>
+                <span><small class="caption-5" data-i18n="store.apple.pre">Download on the</small><b class="title-3">App Store</b></span>
+              </a>
+              <a class="btn btn-primary btn-md apk-primary" href="downloads/ipasada-passenger.apk" download data-apk="passenger">
+                <i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n="dl.pax.btn">Download for passengers</span>
+              </a>
+              <a class="link-quiet body-5 apk-quiet" href="downloads/ipasada-passenger.apk" download data-apk="passenger" data-i18n="dl.apkQuiet">Android APK</a>
+            </div>
             <p class="caption-5 muted app-meta" data-apk-meta="passenger">Android APK</p>
             <div class="app-qr" data-apk-qr="passenger">
               <img src="assets/qr-passenger.svg" width="128" height="128" alt="QR code to download the iPasada passenger app" data-i18n-attr="alt:dl.pax.qr">
@@ -370,9 +356,20 @@
             <span class="app-icon" aria-hidden="true"><i class="ph ph-steering-wheel"></i></span>
             <h3 class="title-2" data-i18n="dl.drv.t">iPasada for drivers</h3>
             <p class="body-6 muted" data-i18n="dl.drv.d">Join the terminal queue, accept rides, and track your earnings.</p>
-            <a class="btn btn-primary btn-md" href="downloads/ipasada-driver.apk" download data-apk="driver">
-              <i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n="dl.drv.btn">Download for drivers</span>
-            </a>
+            <div class="store-group app-actions" data-store-group="driver">
+              <a class="store-btn" data-store="driver:play" hidden>
+                <i class="ph ph-google-play-logo" aria-hidden="true"></i>
+                <span><small class="caption-5" data-i18n="store.play.pre">Get it on</small><b class="title-3">Google Play</b></span>
+              </a>
+              <a class="store-btn" data-store="driver:appStore" hidden>
+                <i class="ph ph-apple-logo" aria-hidden="true"></i>
+                <span><small class="caption-5" data-i18n="store.apple.pre">Download on the</small><b class="title-3">App Store</b></span>
+              </a>
+              <a class="btn btn-primary btn-md apk-primary" href="downloads/ipasada-driver.apk" download data-apk="driver">
+                <i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n="dl.drv.btn">Download for drivers</span>
+              </a>
+              <a class="link-quiet body-5 apk-quiet" href="downloads/ipasada-driver.apk" download data-apk="driver" data-i18n="dl.apkQuiet">Android APK</a>
+            </div>
             <p class="caption-5 muted app-meta" data-apk-meta="driver">Android APK</p>
             <div class="app-qr" data-apk-qr="driver">
               <img src="assets/qr-driver.svg" width="128" height="128" alt="QR code to download the iPasada driver app" data-i18n-attr="alt:dl.drv.qr">
@@ -380,13 +377,13 @@
             </div>
           </article>
           <aside class="card install-card">
-            <h3 class="title-2" data-i18n="dl.how.t">How to install</h3>
+            <h3 class="title-2" data-i18n="dl.how.t">Installing the Android APK</h3>
             <ol class="install-steps body-6">
               <li data-i18n="dl.how.1">Tap the download button on your Android phone.</li>
               <li data-i18n="dl.how.2">Open the file when the download finishes.</li>
               <li data-i18n="dl.how.3">If your phone asks, allow installs from your browser, then tap Install.</li>
             </ol>
-            <p class="caption-2 muted" data-i18n="dl.ios">iPhone version not available yet.</p>
+            <p class="caption-2 muted" data-store-fallback="passenger:appStore" data-i18n="dl.ios">The iPhone app is coming to the App Store.</p>
           </aside>
         </div>
       </div>

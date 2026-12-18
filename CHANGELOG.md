@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19
+
+- The page now speaks to passengers first. The hero says "Book a TODA tricycle from your phone",
+  shows the passenger app instead of the portal, and its main button gets the passenger app. The
+  "who it's for" cards are gone. Google Play and App Store buttons appear on their own once their
+  links are set in `main.js`, and the APK then becomes a small link, so the page is ready for the
+  store launch without another change.
+
 ## 2026-12-17
 
 - The live site no longer serves hidden files. Its `.git` folder was readable by anyone, which

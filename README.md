@@ -31,6 +31,11 @@ attribute such as `alt` or `placeholder`, use `data-i18n-attr="alt:some.key"`.
 
 ## App downloads
 
+Store buttons: set each app's Google Play and App Store page in `STORE_LINKS` at the top of
+`main.js` once the store has published it. A button stays hidden while its link is empty. When
+an app has a store link, its APK becomes a small text link; without one, the APK is the main
+download button.
+
 The "Get the app" section links to `downloads/ipasada-passenger.apk` and
 `downloads/ipasada-driver.apk`. Put the built APK files there with those exact names.
 The page checks for each file when it loads: if it is there, the button works and shows the

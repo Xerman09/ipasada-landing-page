@@ -5,6 +5,16 @@
 const FORM_ENDPOINT = '';
 const CONTACT_EMAIL = '{{contact_email}}';
 
+// Store pages for each app. Leave a link empty until the store has published the app: an empty
+// link hides its button, and the Android APK becomes the main download instead.
+// Expected: https://play.google.com/store/apps/details?id=ph.itrike.customer (passenger),
+// https://play.google.com/store/apps/details?id=ph.itrike.rider (driver), and the App Store
+// links Apple gives each app (https://apps.apple.com/ph/app/ipasada/id...).
+const STORE_LINKS = {
+  passenger: { play: '', appStore: '' },
+  driver: { play: '', appStore: '' },
+};
+
 const root = document.documentElement;
 root.classList.add('js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -276,6 +286,22 @@ document.querySelectorAll('[data-lang-toggle]').forEach((b) =>
   });
 })();
 
+/* ---------- Store buttons ---------- */
+(() => {
+  const linkFor = (pair) => { const [app, store] = pair.split(':'); return (STORE_LINKS[app] || {})[store] || ''; };
+  document.querySelectorAll('[data-store]').forEach((a) => {
+    const url = linkFor(a.dataset.store);
+    a.hidden = !url;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  // A group with a live store link shows the APK as a quiet text link; without one the APK is the main button.
+  document.querySelectorAll('[data-store-group]').forEach((g) => {
+    const links = STORE_LINKS[g.dataset.storeGroup] || {};
+    g.classList.toggle('has-store', Object.values(links).some(Boolean));
+  });
+  document.querySelectorAll('[data-store-fallback]').forEach((el) => { el.hidden = Boolean(linkFor(el.dataset.storeFallback)); });
+})();
+
 /* ---------- App downloads ---------- */
 (() => {
   const links = document.querySelectorAll('[data-apk]');
@@ -284,17 +310,21 @@ document.querySelectorAll('[data-lang-toggle]').forEach((b) =>
   const render = () => {
     links.forEach((a) => {
       const name = a.dataset.apk;
-      const meta = document.querySelector(`[data-apk-meta="${name}"]`);
       const st = state[name];
-      if (!meta || !st) return;
-      if (st.ok) meta.textContent = st.size ? t('dl.size', { size: st.size }) : t('dl.apk');
-      else meta.textContent = t('dl.soon');
+      if (!st) return;
+      document.querySelectorAll(`[data-apk-meta="${name}"]`).forEach((meta) => {
+        if (st.ok) meta.textContent = st.size ? t('dl.size', { size: st.size }) : t('dl.apk');
+        else meta.textContent = t('dl.soon');
+      });
     });
   };
+  // One check per file, shared by every link to it.
+  const checks = {};
   links.forEach((a) => {
     const name = a.dataset.apk;
     const href = a.getAttribute('href');
-    fetch(href, { method: 'HEAD', cache: 'no-store' })
+    checks[href] = checks[href] || fetch(href, { method: 'HEAD', cache: 'no-store' });
+    checks[href]
       .then((res) => {
         const ct = res.headers.get('content-type') || '';
         if (!res.ok || ct.includes('text/html')) throw new Error('missing');
