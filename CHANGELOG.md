@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- The Terms page now shows the full Terms of Service (version 1.0) from the apps, instead of a
+  placeholder, so the store listings and the site link to the real terms.
+
 - The Privacy page now shows the full Privacy Policy (version 1.1) that passengers and drivers
   accept in the apps, instead of a short placeholder. The store listings need a working privacy
   policy link. A short part at the end covers this website's own forms and says it uses no
