@@ -377,6 +377,10 @@ p, li, dd { text-wrap: pretty; }
 .phone-single { width: 260px; }
 
 .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; scroll-margin-top: 120px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 48px; }
+.extras { display: flex; flex-wrap: wrap; gap: 16px 32px; }
+.extras li { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.extras i { font-size: 20px; color: var(--accent-ink); }
 .mini { padding: 24px; transition: transform 500ms var(--ease); }
 .mini:hover { transform: translateY(-4px); }
 .mini i { font-size: 24px; color: var(--accent-ink); display: block; margin-bottom: 16px; }
@@ -519,7 +523,7 @@ p, li, dd { text-wrap: pretty; }
   .feature, .contact-grid, .toda-intro { grid-template-columns: 1fr; gap: 48px; }
   .feature-flip .feature-copy { order: 0; }
   .hero-grid { grid-template-columns: 1fr; }
-  .grid-6 { grid-template-columns: repeat(2, 1fr); }
+  .grid-6, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .riders, .downloads { grid-template-columns: 1fr 1fr; }
   .install-card { grid-column: 1 / -1; }
   .waitlist { grid-column: 1 / -1; }
@@ -542,7 +546,9 @@ p, li, dd { text-wrap: pretty; }
   .heading-4 { font-size: 24px; line-height: 32px; }
   .br-wide, .app-qr { display: none; }
   .tagline-section { padding: 96px 0; }
-  .compare, .steps, .grid-6, .riders, .downloads { grid-template-columns: 1fr; }
+  .compare, .steps, .grid-6, .grid-4, .riders, .downloads { grid-template-columns: 1fr; }
+  .extras { display: grid; gap: 12px; }
+  .extras li { align-items: flex-start; }
   .compare-card, .step, .form, .rider-card, .app-card, .install-card { padding: 24px; }
   #todas .grid-6 { margin-bottom: 64px; }
   .toda-actions .btn { width: 100%; }

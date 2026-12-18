@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- New "Why ride with iPasada" section with four passenger benefits: checked TODA drivers, the
+  fare before you book, a live trip link for family, and cash, GCash or Maya with points. Smaller
+  extras follow (booking ahead, pabili and padala, larger text, notes for the driver). It
+  replaces the passenger feature block and the "Passengers get" card, which said the same thing.
+
 - New "How it works" for passengers, right under the hero: pick where you are going and see the
   fare, a driver from your TODA's queue accepts, then board with your PIN and pay. The old setup
   steps for TODAs now live in the "For TODAs" section.

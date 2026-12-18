@@ -42,6 +42,18 @@ window.IPASADA_I18N = {
     'prob.w3': 'Bawat biyahe ay may driver, body number, boarding PIN at SOS slider.',
     'prob.w4': 'Nakikita ng LGU ang bawat TODA, bawat biyahe, at mga papeles na malapit nang mapaso.',
 
+    'why.eyebrow': 'Bakit sa iPasada sasakay',
+    'why.title': 'Ang traysikel na kilala mo,<br>pero wala nang hulaan',
+    'why.1t': 'Nasuring driver ng TODA',
+    'why.1d': 'Bawat driver ay inendorso ng presidente ng TODA niya at inaprubahan ng iPasada matapos suriin ang lisensya at papeles niya. May selfie check bago ang bawat shift.',
+    'why.2t': 'Ang pamasahe bago mag book',
+    'why.2d': 'Makikita mo ang buong pamasahe bago pindutin ang Book, kaya walang tawaran pagbaba. Sakop ng ordinansa ng bayan mo ang pamasahe.',
+    'why.3t': 'Masusundan ng pamilya ang biyahe mo',
+    'why.3d': 'Magpadala ng live na trip link kahit kanino. Makikita nila kung nasaan ka nang hindi nag i install ng app o nag sa sign in.',
+    'why.4t': 'Magbayad sa paraang gusto mo',
+    'why.4d': 'Cash, GCash o Maya. May points ang bawat sakay na magagamit mo sa susunod.',
+    'why.x4': 'Sabihan ang driver kung may bagahe, wheelchair, o senior na kailangang alalayan',
+
     'tagline': 'Patas na pila para sa driver.<br>Alam na pamasahe para sa pasahero.<br>Bayang nakikita ang bawat biyahe.',
 
     'feat.eyebrow': 'Isang network, tatlong app',
