@@ -2,6 +2,12 @@
 
 ## 2026-12-19
 
+- The app download buttons work now. The passenger APK (`downloads/ipasada-passenger.apk`,
+  42.3 MB) and the iPasada Rider APK (`downloads/ipasada-driver.apk`, 43.6 MB) are version 1.0.0
+  from the `public` build, which talks to the live server. Every "Get the app" button, the file
+  sizes and the QR codes turn on by themselves. The server now sends APKs with Android's file
+  type so phones offer to install them. The README says how to swap in a newer build.
+
 - The top menu now follows the page from top to bottom: How it works, Safety, Fares, Drivers,
   For TODAs and FAQ. Its main button, on the desktop and on phones, is "Get the app" instead of
   "Bring iPasada to your town", since the page now speaks to passengers first. The TODA form is

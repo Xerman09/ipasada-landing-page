@@ -4,3 +4,12 @@ RedirectMatch 404 "/\.(?!well-known(/|$))"
 
 # Use our own "page not found" page.
 ErrorDocument 404 /404.html
+
+# App downloads: send APKs with Android's file type so phones offer to install them.
+AddType application/vnd.android.package-archive .apk
+<IfModule mod_headers.c>
+  <FilesMatch "\.apk$">
+    Header set Content-Disposition "attachment"
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -39,6 +39,11 @@ download button.
 
 The "Get the app" section links to `downloads/ipasada-passenger.apk` and
 `downloads/ipasada-driver.apk`. Put the built APK files there with those exact names.
+The files there now are version 1.0.0 from the `public` build profile (built on Expo on
+2026-12-16, talking to `https://app-ipasada.usintellix.com`). To replace them with a newer
+build, run `npx eas-cli build:list --platform android --limit 3` in `iTrikeMobile/apps/customer`
+and `apps/rider`, download the newest `public` build, and save it here under the same name.
+Each file is about 45 MB, under GitHub's 100 MB limit for one file.
 The page checks for each file when it loads: if it is there, the button works and shows the
 file size; if not, the button is greyed out and says "Coming soon".
 
