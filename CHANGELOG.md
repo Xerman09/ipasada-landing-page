@@ -2,6 +2,12 @@
 
 ## 2026-12-19
 
+- New "Delete your account" page (`delete-account.html`). Google Play asks for a web link where
+  people can delete their account without the app. It gives the in-app steps for passengers and
+  drivers (and what has to be settled first), a way to ask by email, and what is deleted and
+  what is kept for the law. The Privacy and Terms pages link to it. The README lists which links
+  to give the stores.
+
 - The Terms page now shows the full Terms of Service (version 1.0) from the apps, instead of a
   placeholder, so the store listings and the site link to the real terms.
 

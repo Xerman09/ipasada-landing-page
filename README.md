@@ -11,7 +11,8 @@ Plain HTML, CSS and JavaScript. No build step.
 | `styles.css` | All styles (Manrope, Phosphor icons) |
 | `main.js` | Theme and language switches, mobile menu, scroll reveals, clips, tagline reveal, forms |
 | `i18n.js` | Filipino text for every `data-i18n` key on the page (English stays in `index.html`) |
-| `privacy.html`, `terms.html` | Short legal pages |
+| `privacy.html`, `terms.html` | The full Privacy Policy and Terms of Service from the apps |
+| `delete-account.html` | How to delete an account, for the store listings |
 | `404.html` | Branded not found page |
 | `assets/screens/` | Real screens cropped from the recorded app and portal walkthroughs |
 | `assets/clips/` | Short silent loops cut from the same recordings, with poster frames |
@@ -49,13 +50,15 @@ address or the file names change.
 
 Fill in these placeholders:
 
-- `CONTACT_EMAIL` in `main.js`, and `{{contact_email}}` in `terms.html`.
-- `{{dpo_email}}` in `privacy.html`.
+- `CONTACT_EMAIL` in `main.js`.
+- `{{dpo_email}}` in `privacy.html` and `delete-account.html`.
 - Optional: set `FORM_ENDPOINT` in `main.js` to a form service that accepts a JSON POST.
   Without it, the form opens the visitor's email app with the message filled in.
 - `404.html` uses links from the root of the site (`/styles.css`), so it works at any address
   depth on https://ipasada.usintellix.com. It will not work from a subfolder.
 - `.htaccess` blocks hidden files such as `.git` and turns on the 404 page. It needs Apache.
 - Have a native speaker review the Filipino text in `i18n.js`.
-- Replace the privacy and terms pages with the published versions from the portal's
-  Terms/Privacy editor.
+- Keep `privacy.html` and `terms.html` the same as the versions published in the portal's
+  Terms/Privacy editor (they start as the apps' bundled text).
+- Use `https://ipasada.usintellix.com/delete-account.html` as the Google Play account deletion
+  link, and `privacy.html` as the privacy policy link in both stores.
