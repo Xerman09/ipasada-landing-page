@@ -54,7 +54,7 @@ window.IPASADA_I18N = {
     'why.4d': 'Cash, GCash o Maya. May points ang bawat sakay na magagamit mo sa susunod.',
     'why.x4': 'Sabihan ang driver kung may bagahe, wheelchair, o senior na kailangang alalayan',
 
-    'tagline': 'Patas na pila para sa driver.<br>Alam na pamasahe para sa pasahero.<br>Bayang nakikita ang bawat biyahe.',
+    'tagline': 'Ang traysikel sa kanto ninyo,<br>pamasaheng alam mo bago sumakay,<br>biyaheng nasusundan ng pamilya.',
 
     'feat.eyebrow': 'Isang network, tatlong app',
     'feat.title': 'Para sa mga taong<br>nagpapatakbo ng traysikel',

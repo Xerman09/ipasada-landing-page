@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- The big scrolling tagline now speaks to riders: "The tricycle at your corner, a fare you know
+  before you ride, a trip your family can follow." Its words still light up one at a time.
+
 - Safety has its own section now. Besides the SOS command center and the boarding PIN, it tells
   passengers about the texts their emergency contacts get, the "Are you OK?" ride check when a
   trip stops or leaves its route, trip chat without phone numbers, and rating the driver or
