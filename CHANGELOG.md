@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+- New "How it works" for passengers, right under the hero: pick where you are going and see the
+  fare, a driver from your TODA's queue accepts, then board with your PIN and pay. The old setup
+  steps for TODAs now live in the "For TODAs" section.
+
 - TODA presidents and town halls now have one section of their own, "For TODAs", lower on the
   page. It brings together what used to be spread around: the paper list versus iPasada
   comparison, the three setup steps, the six portal features, the portal recording, and the
