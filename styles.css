@@ -317,6 +317,18 @@ p, li, dd { text-wrap: pretty; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phone { outline: 1px solid var(--line); } }
 .phone img, .phone video { border-radius: 16px; width: 100%; }
 
+/* ---------- For TODAs and towns ---------- */
+.toda-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 64px; align-items: center; margin-bottom: 64px; }
+.toda-copy { display: grid; gap: 24px; }
+.toda-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-ghost:hover { background: var(--alt); transform: translateY(-1px); }
+.btn-ghost:active { transform: scale(0.98); }
+#todas .compare, #todas .steps { margin-bottom: 64px; }
+.toda-subtitle { margin-bottom: 24px; max-width: 680px; }
+#todas .grid-6 { margin-bottom: 96px; }
+#todas .contact-copy > p { color: var(--muted); }
+
 /* ---------- Problem to solution ---------- */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
@@ -420,7 +432,7 @@ p, li, dd { text-wrap: pretty; }
 .section-dark { background: var(--dark); color: #FFFFFF; }
 .section-dark .eyebrow { color: var(--amber); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-.contact-copy h2 { margin-bottom: 16px; }
+.contact-copy h2, .contact-copy h3 { margin-bottom: 16px; }
 .contact-copy > p { color: var(--dark-text); margin-bottom: 32px; }
 .section-dark .ticks i { color: var(--amber); }
 .section-dark .ticks li { color: var(--dark-text-strong); }
@@ -504,7 +516,7 @@ p, li, dd { text-wrap: pretty; }
 }
 
 @media (max-width: 1024px) {
-  .feature, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .feature, .contact-grid, .toda-intro { grid-template-columns: 1fr; gap: 48px; }
   .feature-flip .feature-copy { order: 0; }
   .hero-grid { grid-template-columns: 1fr; }
   .grid-6 { grid-template-columns: repeat(2, 1fr); }
@@ -532,6 +544,8 @@ p, li, dd { text-wrap: pretty; }
   .tagline-section { padding: 96px 0; }
   .compare, .steps, .grid-6, .riders, .downloads { grid-template-columns: 1fr; }
   .compare-card, .step, .form, .rider-card, .app-card, .install-card { padding: 24px; }
+  #todas .grid-6 { margin-bottom: 64px; }
+  .toda-actions .btn { width: 100%; }
   .phones-pair .phone { width: 160px; }
   .phone-offset { margin-top: 32px; }
   .phone-single { width: 220px; }

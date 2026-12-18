@@ -2,6 +2,12 @@
 
 ## 2026-12-19
 
+- TODA presidents and town halls now have one section of their own, "For TODAs", lower on the
+  page. It brings together what used to be spread around: the paper list versus iPasada
+  comparison, the three setup steps, the six portal features, the portal recording, and the
+  "Bring iPasada to your town" form. New buttons go straight to the portal's "Register your
+  TODA" and "Check application status" pages, plus a sign in link for presidents already using it.
+
 - The page now speaks to passengers first. The hero says "Book a TODA tricycle from your phone",
   shows the passenger app instead of the portal, and its main button gets the passenger app. The
   "who it's for" cards are gone. Google Play and App Store buttons appear on their own once their
