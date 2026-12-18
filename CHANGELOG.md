@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- A closing "Your next tricycle is a tap away" section at the bottom of the page, with the same
+  passenger app buttons as the top, so people who read to the end don't have to scroll back up.
+  It also links drivers to their app. The sticky phone button now says "Get the app" and steps
+  aside wherever the app buttons or a form are already on screen.
+
 - The FAQ now answers riders first, then drivers and TODAs, in 12 questions: how to book, booking
   without a smartphone, fares, paying, SOS, whether iPasada is in your town, becoming a driver,
   the fair queue, wallets and commission, deleting your account, data privacy and languages. The

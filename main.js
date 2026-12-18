@@ -187,22 +187,26 @@ document.querySelectorAll('[data-lang-toggle]').forEach((b) =>
   wrap();
 })();
 
-/* ---------- Sticky phone CTA: shown after the hero, hidden at the contact form ---------- */
+/* ---------- Sticky phone CTA: shown after the hero, hidden where the app buttons or a form already are ---------- */
 (() => {
   const bar = document.querySelector('.sticky-cta');
   const heroActions = document.querySelector('.hero-actions');
-  const contact = document.getElementById('contact');
-  if (!bar || !heroActions || !contact) return;
+  const hideAt = ['download', 'contact', 'get-app'].map((id) => document.getElementById(id)).filter(Boolean);
+  if (!bar || !heroActions) return;
   let pastHero = false;
-  let atContact = false;
+  const inView = new Set();
   const render = () => {
-    const show = pastHero && !atContact;
+    const show = pastHero && inView.size === 0;
     bar.classList.toggle('is-shown', show);
     bar.setAttribute('aria-hidden', String(!show));
     bar.querySelector('a').tabIndex = show ? 0 : -1;
   };
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; render(); }).observe(heroActions);
-  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; render(); }).observe(contact);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
+    render();
+  });
+  hideAt.forEach((el) => io.observe(el));
 })();
 
 /* ---------- Forms (contact and waitlist) ---------- */

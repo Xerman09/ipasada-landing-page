@@ -467,6 +467,16 @@ p, li, dd { text-wrap: pretty; }
 .form-status.is-ok { color: var(--ok); }
 .form-status.is-error { color: var(--error); }
 
+/* ---------- Final call to action ---------- */
+.final-inner { display: grid; justify-items: center; gap: 24px; text-align: center; }
+.final-inner h2 { max-width: 680px; color: #FFFFFF; }
+.final-inner > p.body-3 { color: var(--dark-text); max-width: 560px; }
+.final-inner .store-group { justify-content: center; }
+.final-inner .caption-2, .final-inner .caption-5 { color: var(--dark-text); }
+.section-dark .store-btn { background: #FFFFFF; color: #0F1E36; }
+.section-dark .link-quiet { color: #FFFFFF; text-decoration-color: #6B6B6B; }
+.section-dark .link-quiet:hover { text-decoration-color: #FFFFFF; }
+
 /* ---------- Footer ---------- */
 .footer { padding: 40px 0; border-top: 1px solid var(--line); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }

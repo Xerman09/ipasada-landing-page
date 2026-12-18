@@ -186,6 +186,9 @@ window.IPASADA_I18N = {
     'faq.q12': "Anong mga wika ang mayroon?",
     'faq.q12a': "English at Filipino sa parehong app. Draft pa ang Cebuano at Ilocano at susuriin ng mga katutubong nagsasalita bago ilunsad.",
 
+    'final.title': 'Ang susunod mong traysikel<br>ay isang tap na lang',
+    'final.sub': 'Alamin muna ang pamasahe, sumakay sa nasuring driver ng TODA, at hayaang masundan ng pamilya ang biyahe mo.',
+    'final.drv': 'Nagmamaneho ng traysikel?',
     'ct.title': 'Makita ang mga terminal ninyo sa iisang screen',
     'ct.sub': 'Ikuwento sa amin ang TODA o bayan ninyo. Ipapakita namin ang portal at ang dalawang app, gamit ang sarili ninyong mga terminal sa mapa.',
     'ct.1': 'Walkthrough muna, walang obligasyon',
