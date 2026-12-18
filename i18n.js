@@ -75,6 +75,9 @@ window.IPASADA_I18N = {
     'feat.sos.d': 'Isang slide lang ng pasahero para magpadala ng SOS. Tumutunog ito sa live na mapa ng command center kasama ang biyahe, ang driver at ang lokasyon, at minamarkahan ito ng staff kapag tinutugunan na o tapos na.',
     'feat.sos.1': 'Itinutugma ng 4 na numerong boarding PIN ang pasahero sa traysikel',
     'feat.sos.2': 'Ibahagi sa pamilya ang live na biyahe, walang login',
+    'safe.contacts': 'Makakatanggap ng text ang mga emergency contact mo kapag nagpadala ka ng SOS, at puwede nilang makuha ang live na biyahe mo sa bawat sakay',
+    'safe.check': 'Kapag matagal na huminto ang biyahe o lumihis sa ruta, tatanungin ka ng app kung okay ka. Pindutin ang Help at magiging SOS ito',
+    'safe.after': 'I rate ang driver mo, at mag report ng problema o naiwang gamit pagkatapos ng biyahe',
     'feat.sos.3': 'Trip chat nang hindi ibinibigay ang numero ng telepono',
 
     'mini.1t': 'Tanaw para sa munisipyo',

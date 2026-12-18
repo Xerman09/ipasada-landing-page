@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- Safety has its own section now. Besides the SOS command center and the boarding PIN, it tells
+  passengers about the texts their emergency contacts get, the "Are you OK?" ride check when a
+  trip stops or leaves its route, trip chat without phone numbers, and rating the driver or
+  reporting a lost item afterwards.
+
 - New "Why ride with iPasada" section with four passenger benefits: checked TODA drivers, the
   fare before you book, a live trip link for family, and cash, GCash or Maya with points. Smaller
   extras follow (booking ahead, pabili and padala, larger text, notes for the driver). It

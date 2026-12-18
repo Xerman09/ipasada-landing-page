@@ -358,6 +358,8 @@ p, li, dd { text-wrap: pretty; }
   margin-bottom: 96px;
 }
 .feature-flip .feature-copy { order: 2; }
+.feature-last { margin-bottom: 0; }
+.feature-copy h2 { margin-bottom: 16px; }
 .feature-copy h3 { margin-bottom: 16px; }
 .feature-copy > p.body-3 { color: var(--muted); margin-bottom: 24px; }
 .feature-tag {
