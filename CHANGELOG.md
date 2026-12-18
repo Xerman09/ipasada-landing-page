@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+- The top menu now follows the page from top to bottom: How it works, Safety, Fares, Drivers,
+  For TODAs and FAQ. Its main button, on the desktop and on phones, is "Get the app" instead of
+  "Bring iPasada to your town", since the page now speaks to passengers first. The TODA form is
+  still one tap away under For TODAs. Unused Filipino text from the old sections was removed.
+
 - The footer now has three short columns: the app (get the app, drivers, FAQ), TODAs and towns
   (for TODAs, portal sign in, contact) and legal (Privacy Policy, Terms of Service, delete your
   account). A line says iPasada follows the Data Privacy Act (RA 10173). The 404 page links the

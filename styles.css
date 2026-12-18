@@ -241,6 +241,8 @@ p, li, dd { text-wrap: pretty; }
 .mobile-menu.is-open li:nth-child(3) { transition-delay: 120ms; }
 .mobile-menu.is-open li:nth-child(4) { transition-delay: 180ms; }
 .mobile-menu.is-open li:nth-child(5) { transition-delay: 240ms; }
+.mobile-menu.is-open li:nth-child(6) { transition-delay: 300ms; }
+.mobile-menu.is-open li:nth-child(7) { transition-delay: 360ms; }
 .mobile-menu a:not(.btn) { text-decoration: none; }
 
 /* ---------- Hero ---------- */
